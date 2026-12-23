@@ -32,7 +32,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.4 var(--body);overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;background:radial-gradient(#ff8fbb55 1.6px,transparent 2px) 0 0/13px 13px,linear-gradient(#ffe6f0,#ffc4dc);color:var(--ink);font:700 16px/1.4 var(--body);overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 b{font-family:var(--display);font-variant-numeric:tabular-nums}
 button,input{font:inherit;color:inherit}
 button{border:0;cursor:pointer;min-height:44px;border-radius:16px;touch-action:manipulation}
@@ -41,22 +41,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 #app{position:relative;height:100%;max-width:620px;margin:auto;display:flex;flex-direction:column;gap:7px;
   padding:max(8px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 header{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:3px 6px}
-#money{font-size:34px;line-height:1.1;font-weight:800}
-.ic{width:42px;background:var(--panel);font-size:18px;padding:0}
-.goal{grid-column:1/-1;height:12px;border-radius:9px;background:#fff;overflow:hidden}
-#fill{height:100%;width:10%;background:var(--gold);border-radius:9px;transition:width .4s}
+#money{font-size:36px;line-height:1.25;font-weight:800}
+.ic{width:44px;background:#fff;box-shadow:0 3px 0 #f3a3c4;font-size:18px;padding:0}
+.goal{grid-column:1/-1;height:16px;border-radius:9px;background:#fff;border:3px solid #fff;overflow:hidden;margin-top:2px}
+#fill{height:100%;width:10%;background:linear-gradient(90deg,#ff8fbb,var(--gold));border-radius:9px;transition:width .4s}
 .gl{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--soft);white-space:nowrap}
-#stage{position:relative;flex:1;min-height:180px;border:4px solid var(--line);border-radius:24px;background:var(--panel);overflow:hidden}
-#stage.danger{border-color:var(--liq)}
+#stage{position:relative;flex:1;min-height:180px;border:4px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 5px 0 #f3a3c4;overflow:hidden}
+#stage.danger{border-color:var(--liq);box-shadow:0 5px 0 #8f1025}
+#clk{position:absolute;left:12px;right:12px;top:7px;display:flex;justify-content:space-between;font-size:12px;color:var(--soft);pointer-events:none;font-variant-numeric:tabular-nums}
 #stage.shake{animation:sh .45s}
 @keyframes sh{20%{transform:translate(-9px,5px)}40%{transform:translate(8px,-6px)}60%{transform:translate(-6px,-4px)}80%{transform:translate(5px,4px)}}
 canvas{display:block}
 #cv{position:absolute;inset:0;width:100%;height:100%}
-#pnl{position:absolute;top:6px;left:0;right:0;text-align:center;pointer-events:none;line-height:1.1}
-#pnl small{display:block;font-size:15px;color:var(--soft)}
-#pnl b{font-size:46px;font-weight:800;line-height:1;-webkit-text-stroke:6px var(--panel);paint-order:stroke fill}
+#pnl{position:absolute;top:32px;left:0;right:0;text-align:center;pointer-events:none;line-height:1.1}
+#pnl small{display:block;font-size:14px;color:var(--soft)}#pnl.ghost small{margin-bottom:3px}
+#pnl b{display:block;font-size:46px;font-weight:800;line-height:1.15;-webkit-text-stroke:7px #fff;paint-order:stroke fill}
 #pnl.up b{color:var(--long)}#pnl.dn b{color:var(--short)}#pnl.ghost b{font-size:32px}
-#ticker{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
+#ticker{position:absolute;left:8px;right:8px;bottom:26px;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
 #ticker.on{opacity:1}
 #ticker span{display:inline-block;max-width:100%;background:var(--ink);color:#fff;border-radius:12px;padding:5px 12px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 #red{position:absolute;width:62px;height:62px;padding:0;background:var(--liq);color:#ffe28a;border:3px solid var(--gold);border-radius:12px;font-size:26px;font-weight:900;animation:bob .5s infinite alternate}
@@ -68,22 +69,23 @@ canvas{display:block}
 #face{width:96px;height:96px}
 #face svg,.f svg{display:block;width:100%;height:100%}
 #info{font-size:14px;color:var(--soft);margin:0 0 4px 4px;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#say{background:#fff;border-radius:18px;padding:9px 14px;font-size:17px;min-height:46px;display:flex;align-items:center}
+#say{position:relative;background:#fff;border-radius:18px;box-shadow:0 3px 0 #f3a3c4;padding:9px 14px;font-size:17px;min-height:46px;display:flex;align-items:center}
+#say::before{content:'';position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right:11px solid #fff}
 #dock{min-height:122px;display:flex;flex-direction:column;justify-content:flex-end}
 #pick,#hold{display:grid;gap:8px}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:#ffb9d4;border-radius:16px;padding:3px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#f9a5c6;border-radius:16px;padding:3px}
 .seg button{background:none;border-radius:13px}
 .seg button[aria-pressed=true]{background:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .big{min-height:64px;font-size:23px;font-weight:900;color:#fff;border-radius:20px;box-shadow:0 5px 0 #0003}
 .big:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
-#long{background:var(--long)}#short{background:var(--short)}
-#cash{width:100%;min-height:70px;font-size:26px;background:var(--gold);color:var(--ink)}
+#long{background:var(--long);box-shadow:0 5px 0 #a3185a}#short{background:var(--short);box-shadow:0 5px 0 #1a528f}
+#cash{width:100%;min-height:70px;font-size:26px;background:var(--gold);color:var(--ink);box-shadow:0 5px 0 #cf9310}
 #cash b{margin-left:.35em;font-size:30px}
-#cash.loss{background:#fff}
-.sub{background:#ffb9d4;font-size:15px}
+#cash.loss{background:#fff;box-shadow:0 5px 0 #e79dbd}
+.sub{background:#fff;box-shadow:0 3px 0 #f3a3c4;font-size:15px}
 #ground{min-height:122px;border-radius:20px;background:var(--ink);color:#fff;display:grid;place-content:center;text-align:center;font-size:20px}
-.sheet{position:absolute;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:13px;padding:max(22px,env(safe-area-inset-top,0px)) 20px 22px;text-align:center;overflow-y:auto}
+.sheet{position:fixed;inset:0;z-index:5;background:radial-gradient(#ff8fbb44 1.6px,transparent 2px) 0 0/13px 13px,#ffdcea;display:flex;flex-direction:column;align-items:center;gap:13px;padding:max(22px,env(safe-area-inset-top,0px)) 20px 22px;text-align:center;overflow-y:auto}
 .sheet::before,.sheet::after{content:"";margin:auto}
 .sheet h1{font-size:38px;line-height:1.1;margin:0;font-weight:900}
 .sheet h2{font-size:18px;margin:8px 0 0}
@@ -91,7 +93,18 @@ canvas{display:block}
 .sheet .f{width:150px;height:150px;flex:none}
 .sheet .big{width:min(100%,340px);flex:none}
 .alt{background:#fff!important;color:var(--ink)!important}
-.go{background:var(--long)}
+.go{background:var(--long);box-shadow:0 5px 0 #a3185a}
+.alt{box-shadow:0 4px 0 #f3a3c4!important}
+.box,#eq,#shareImg{box-shadow:0 3px 0 #f3a3c4}
+.sheet h1{color:var(--long);-webkit-text-stroke:7px #fff;paint-order:stroke fill;filter:drop-shadow(0 3px 0 #f3a3c4)}
+#intro h1{font-size:clamp(60px,19vw,92px);letter-spacing:-.02em;line-height:1;margin-top:-34px;position:relative}
+#hero{position:relative;width:min(100%,360px);height:clamp(170px,32vh,250px);flex:none}
+#hero>svg{position:absolute;inset:0;width:100%;height:100%}
+#hero .f{position:absolute;left:50%;bottom:0;height:100%;width:auto;aspect-ratio:1;transform:translateX(-50%)}
+.res{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:0 12px;width:min(100%,340px);flex:none;background:#fff;border-radius:20px;padding:10px 16px;text-align:left;box-shadow:0 5px 0 #f3a3c4;font-size:20px;font-weight:900}
+.res:active{transform:translateY(4px);box-shadow:0 1px 0 #f3a3c4}
+.res i{font-style:normal;font-size:34px;grid-row:span 2;line-height:1}
+.res small{font-size:14px;font-weight:700;color:var(--soft)}
 .box{margin:0;width:min(100%,360px);background:#fff;border-radius:18px;padding:12px 16px;text-align:left}
 dl.box{display:grid;grid-template-columns:1fr auto;gap:5px 12px}
 dd{margin:0;text-align:right}
@@ -112,13 +125,13 @@ details ol{text-align:left;margin:4px 0;padding-left:22px}
 #wh{width:100%;height:100%;border-radius:50%;border:8px solid #fff;overflow:hidden;transition:transform 3.4s cubic-bezier(.12,.7,.15,1)}
 #wh span{position:absolute;left:50%;top:50%;width:90px;margin:-11px 0 0 -45px;color:#fff;font-size:14px;line-height:22px}
 #wheelBox i{position:absolute;left:50%;top:-12px;margin-left:-14px;border:14px solid transparent;border-top:26px solid var(--ink);z-index:1}
-#story{position:absolute;inset:0;z-index:6;background:#4a2038cc;display:grid;place-items:center;padding:20px}
+#story{position:fixed;inset:0;z-index:6;background:#4a2038cc;display:grid;place-items:center;padding:20px}
 #story>div{background:#fff;border-radius:26px;padding:18px;text-align:center;width:min(100%,340px);animation:slam .25s}
 #story .f{width:170px;height:170px;margin:auto}
 #story p{font-size:21px;margin:8px 0 14px;line-height:1.35}
 #story button{background:var(--ink);color:#fff;width:100%}
 .coin{position:fixed;z-index:9;width:24px;height:24px;border-radius:50%;background:var(--gold);border:3px solid #c98900;color:#8a5200;font:800 13px/18px var(--display);text-align:center;pointer-events:none;left:0;top:0}
-@media(max-height:680px){#girl{grid-template-columns:66px 1fr}#face{width:66px;height:66px}.sheet .f{width:100px;height:100px}#dock,#ground{min-height:110px}.big{min-height:56px}#cash{min-height:60px}}
+@media(max-height:680px){.sheet{gap:9px}.res{padding:7px 14px}#girl{grid-template-columns:66px 1fr}#face{width:66px;height:66px}.sheet .f{width:100px;height:100px}#dock,#ground{min-height:110px}.big{min-height:56px}#cash{min-height:60px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   /* 爆倉登場畫面: a fighting-game style character cut-in */
   #liqScreen {
@@ -204,6 +217,7 @@ details ol{text-align:left;margin:4px 0;padding-left:22px}
   </header>
   <div id="stage">
     <canvas id="cv" aria-label="美元/日圓 K 線圖"></canvas>
+    <div id="clk"><span id="clkA"></span><span id="clkB"></span></div>
     <div id="pnl" hidden><small></small><b></b></div>
     <button id="red" aria-label="搶紅包" hidden>¥</button>
     <div id="win" hidden><span></span><b></b></div>
@@ -223,10 +237,10 @@ details ol{text-align:left;margin:4px 0;padding-left:22px}
   </div>
 
   <div class="sheet" id="intro">
-    <div class="f" data-f="rich"></div>
+    <div id="hero"><svg viewBox="0 0 340 150" preserveAspectRatio="none" aria-hidden="true"><path d="M10 88V119" stroke="#ff8fbb" stroke-width="2.5"/><rect x="4" y="95" width="12" height="17" rx="3" fill="#ff8fbb"/><path d="M30 77V102" stroke="#ff8fbb" stroke-width="2.5"/><rect x="24" y="84" width="12" height="11" rx="3" fill="#ff8fbb"/><path d="M50 66V91" stroke="#ff8fbb" stroke-width="2.5"/><rect x="44" y="73" width="12" height="11" rx="3" fill="#ff8fbb"/><path d="M70 49V80" stroke="#ff8fbb" stroke-width="2.5"/><rect x="64" y="56" width="12" height="17" rx="3" fill="#ff8fbb"/><path d="M90 49V76" stroke="#8fc0f0" stroke-width="2.5"/><rect x="84" y="56" width="12" height="13" rx="3" fill="#8fc0f0"/><path d="M110 47V76" stroke="#ff8fbb" stroke-width="2.5"/><rect x="104" y="54" width="12" height="15" rx="3" fill="#ff8fbb"/><path d="M130 47V70" stroke="#8fc0f0" stroke-width="2.5"/><rect x="124" y="54" width="12" height="9" rx="3" fill="#8fc0f0"/><path d="M150 56V83" stroke="#8fc0f0" stroke-width="2.5"/><rect x="144" y="63" width="12" height="13" rx="3" fill="#8fc0f0"/><path d="M170 69V92" stroke="#8fc0f0" stroke-width="2.5"/><rect x="164" y="76" width="12" height="9" rx="3" fill="#8fc0f0"/><path d="M190 78V105" stroke="#8fc0f0" stroke-width="2.5"/><rect x="184" y="85" width="12" height="13" rx="3" fill="#8fc0f0"/><path d="M210 80V105" stroke="#ff8fbb" stroke-width="2.5"/><rect x="204" y="87" width="12" height="11" rx="3" fill="#ff8fbb"/><path d="M230 65V94" stroke="#ff8fbb" stroke-width="2.5"/><rect x="224" y="72" width="12" height="15" rx="3" fill="#ff8fbb"/><path d="M250 65V88" stroke="#8fc0f0" stroke-width="2.5"/><rect x="244" y="72" width="12" height="9" rx="3" fill="#8fc0f0"/><path d="M270 59V88" stroke="#ff8fbb" stroke-width="2.5"/><rect x="264" y="66" width="12" height="15" rx="3" fill="#ff8fbb"/><path d="M290 42V73" stroke="#ff8fbb" stroke-width="2.5"/><rect x="284" y="49" width="12" height="17" rx="3" fill="#ff8fbb"/><path d="M310 42V69" stroke="#8fc0f0" stroke-width="2.5"/><rect x="304" y="49" width="12" height="13" rx="3" fill="#8fc0f0"/><path d="M330 38V69" stroke="#ff8fbb" stroke-width="2.5"/><rect x="324" y="45" width="12" height="17" rx="3" fill="#ff8fbb"/></svg><div class="f" data-f="rich"></div></div>
     <h1>韭菜戰士</h1>
     <p>媽媽在匯市賠掉 2000 萬。<br>你手上剩 200 萬，賺回來。</p>
-    <p>盤 24 小時不停。<br>選多或空，獲利一直滾，<br>你捨得按「落袋」嗎？</p>
+    <p>盤 24 小時不停，獲利一直滾，<br>你捨得按「落袋」嗎？</p>
     <button class="big go" id="start">開聲音，進場</button>
     <button class="big alt" id="fresh" hidden>放棄這局，重新開始</button>
     <details><summary>⚠️ 一份很長的投資警語</summary><ol><li>本頁的美元/日圓匯率全是隨機模擬，跟真實行情無關。</li><li>槓桿會同時放大獲利和虧損，本遊戲最高 102 倍（久留美模式）。</li><li>保證金賠光時會被強制平倉，系統不會先問你。</li><li>「沒賣就不算賠」是帳面虧損最常見的藉口。</li><li>越跌越加碼，通常不叫攤平，叫越陷越深。</li><li>連賺三次不代表你是天才，只代表你還沒賠。</li><li>跟朋友借來的錢，不是「額外的錢」。爸爸錢包裡的更不是。</li><li>小賺大賠是常態，不是意外。</li><li>人物是虛構的，但 K 線是真的（網友說的）。</li><li>這不是恐怖片。雖然大家都這樣說。</li></ol></details>
@@ -237,10 +251,10 @@ details ol{text-align:left;margin:4px 0;padding-left:22px}
   <div class="sheet" id="broke" hidden>
     <div class="f" data-f="cry"></div>
     <h1>沒錢了</h1><p id="brokeP"></p>
-    <button class="big go" id="bWheel">🎡 命運轉盤</button>
-    <button class="big" id="bSteal" style="background:var(--short)">👛 偷爸爸錢包</button>
-    <button class="big" id="bBuddy" style="background:#2f8f4e">🤓 找學霸</button>
-    <button class="big" id="bBorrow" style="background:#a8620a">🙏 跟朋友借</button>
+    <button class="res" id="bWheel"><i>🎡</i><span>命運轉盤</span><small>免費，也可能什麼都沒有</small></button>
+    <button class="res" id="bSteal"><i>👛</i><span>偷爸爸錢包</span><small>30～70 萬，被抓到要賠兩倍</small></button>
+    <button class="res" id="bBuddy"><i>🤓</i><span>找學霸</span><small>50 萬，下一單只准 10 倍</small></button>
+    <button class="res" id="bBorrow"><i>🙏</i><span>跟朋友借</span><small>30 萬，賺了先還</small></button>
     <button class="big alt" id="bHome">🏠 回家吃自己</button>
   </div>
 
@@ -252,7 +266,7 @@ details ol{text-align:left;margin:4px 0;padding-left:22px}
   </div>
 
   <div class="sheet" id="dad" hidden>
-    <div style="font-size:110px;line-height:1">👨</div>
+    <div class="f"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M17 56C12 18 34 9 50 9s38 9 33 47z" fill="#4a3a3a"/><ellipse cx="50" cy="56" rx="31" ry="33" fill="#f6cdb4"/><path d="M20 46C24 28 34 24 50 24s26 4 30 22C70 36 60 33 50 33s-20 3-30 13z" fill="#4a3a3a"/><path d="M26 43L45 51M74 43L55 51" stroke="#3a2a2a" stroke-width="5" stroke-linecap="round"/><circle cx="37" cy="59" r="9.5" fill="#fff" stroke="#3a2a2a" stroke-width="2.5"/><circle cx="63" cy="59" r="9.5" fill="#fff" stroke="#3a2a2a" stroke-width="2.5"/><path d="M46.500 58h7" stroke="#3a2a2a" stroke-width="2.5"/><circle cx="39" cy="59" r="2.6" fill="#3a2a2a"/><circle cx="61" cy="59" r="2.6" fill="#3a2a2a"/><path d="M34 72q16-8 32 0l-3 4q-13-5-26 0z" fill="#4a3a3a"/><path d="M41 83q9-8 18 0" stroke="#8a3040" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M76 20l10 6M86 18l-8 11M88 24l-9-2" stroke="#d11f3a" stroke-width="3" stroke-linecap="round"/></svg></div>
     <h1 style="font-size:28px" id="dadT"></h1><ul class="box" id="dadL"></ul>
     <button class="big go" id="dadOk">對不起……我不會再拿了</button>
   </div>
@@ -275,7 +289,7 @@ details ol{text-align:left;margin:4px 0;padding-left:22px}
   </div>
 
   <div class="sheet" id="lb" hidden>
-    <h1>全網排行榜</h1><p class="fine">比單局最高淨值，賺過 200 萬自動上榜。🏁＝達成 2000 萬</p>
+    <h1>全網排行榜</h1><p class="fine">比單局最高淨值，超過 200 萬自動上榜。<br>🏁＝達成 2000 萬</p>
     <div class="two" style="width:min(100%,360px)"><input id="name" maxlength="12" aria-label="我的暱稱" autocomplete="off"><button id="nameB" class="sub">改名</button></div>
     <p id="lbMe"></p><ol class="box" id="lbL"></ol>
     <button class="big go" id="lbX">回到戰場</button>
@@ -289,7 +303,7 @@ details ol{text-align:left;margin:4px 0;padding-left:22px}
     <ul class="box" id="endS"></ul>
     <dl class="box" id="endL"></dl>
     <h2>好玩嗎？發一篇 Threads 就算一票</h2>
-    <div class="vote"><a data-v="up" target="_blank" rel="noopener" href="https://www.threads.net/">👍 今天我也是韭菜戰士</a><a data-v="down" target="_blank" rel="noopener" href="https://www.threads.net/">👎 我沒這個命</a></div>
+    <div class="vote"><a data-v="up" target="_blank" rel="noopener" href="https://www.threads.net/">👍 我是韭菜戰士</a><a data-v="down" target="_blank" rel="noopener" href="https://www.threads.net/">👎 我沒這個命</a></div>
     <img id="shareImg" alt="戰績圖"><p class="fine" id="shareH">長按（手機）或右鍵（電腦）圖片即可儲存</p>
   </div>
 
@@ -497,14 +511,15 @@ const danger=()=>pos&&!denial?clamp((-pos.r-.15)/.85,0,1):0;
 /* ===== 可調的數字 ===== */
 const START=2e6, GOAL=2e7, SMALL=.3;
 const LEVELS=[[-1,'🌱 見底的韭菜',50],[1.5e6,'⚔️ 新手 FX 戰士',50],[4e6,'🔥 手感正熱的戰士',60],[8e6,'🗡️ 鐮刀見習生',75],[1.2e7,'🗡️ 鐮刀',90],[1.6e7,'👑 傳說中的鐮刀',102]]; // 淨值、稱號、槓桿
-const TREND=[.0045,.0095], TREND_SEC=[4,13];   // 行情每秒走幾 %、一段走幾秒
+const SPEED=.65;                              // 盤速總開關：越大越快越兇
+const TREND=[.003,.0065], TREND_SEC=[4,12];   // 行情每秒走幾 %、一段走幾秒
 const SNAP=.6;                                 // 一段行情走完後急速反轉的機率
 const EVENT_SEC=[8,16], GURU_SEC=[14,24], GURU_RIGHT=.35;
 const GREED=1.5, GREED_KILL=.06;               // 黑箱：賺超過 150% 還不走，每秒被反殺的機率
 const CATCH=.55;                               // 偷錢包被抓的機率
 const CANDLE=.55;
 
-const fmt=n=>{const a=Math.abs(n);return (n<0?'-':'')+(a>=1e8?(a/1e8).toFixed(2)+'億':Math.round(a/1e4).toLocaleString('en-US')+'萬')},sgn=n=>(n>=0?'+':'')+fmt(n);
+const fmt=n=>{const a=Math.abs(n);return (n<0&&a>=500?'-':'')+(a>=1e8?(a/1e8).toFixed(2)+'億':(a<1e5?String(+(a/1e4).toFixed(1)):Math.round(a/1e4).toLocaleString('en-US'))+'萬')},sgn=n=>(n>=500?'+':'')+fmt(n);
 const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
 const NEWS=['日銀總裁突然發言', '美國非農就業數據公布', '財務省疑似進場干預匯市', '聯準會主席「一切看數據」', '某央行意外升息', '深夜流動性突然消失', '日本 CPI 遠超預期', '美債殖利率暴衝', '大型避險基金傳出爆倉', '首相暗示提前大選'];
 const STORY={start:'媽媽在匯市賠掉的 2000 萬，我要親手賺回來。',s400:'翻倍了！媽媽，你看到了嗎？我果然是天才！',s800:'手停不下來……媽媽當年，也是這種感覺嗎？',s1200:'再一點點就好。這次一定不會跟媽媽一樣。',broke:'……結果，跟媽媽一模一樣。'};
@@ -512,17 +527,18 @@ const ACH={first:['歡迎來到戰場','第一筆單送出去，回不去了'],a
 const RIV=[['nerd','🤓 學霸'],['lazy','😴 懶人'],['guru','💅 發財姐']];
 
 let G,pos=null,ghost=null,phase='intro',allIn=false,price=150,cs=[],cT=0,parts=[],beatT=0,view=null,slash=0,boomAt=0,denial=false,call=null,sway=0;
-const fresh=()=>({v:2,m:START,t:0,top:START,missed:0,worst:0,liqs:0,cuts:0,wins:0,streak:0,n:0,allIns:0,l102:0,avgs:0,steals:0,follow:0,maxRed:0,gr:0,gw:0,shield:0,dbl:0,debt:0,buddy:0,dadT:0,dadAmt:0,ground:0,used:{},done:{},ach:{},tr:[],ev:[],eq:[START],riv:{nerd:START,lazy:START,guru:START},rk:0,rd:{},lv:1,cleared:false});
+const fresh=()=>({v:2,m:START,t:0,top:START,missed:0,worst:0,liqs:0,cuts:0,wins:0,streak:0,n:0,allIns:0,l102:0,avgs:0,steals:0,follow:0,maxRed:0,gr:0,gw:0,shield:0,dbl:0,debt:0,owe:0,hr:9,buddy:0,dadT:0,dadAmt:0,ground:0,used:{},done:{},ach:{},tr:[],ev:[],eq:[START],riv:{nerd:START,lazy:START,guru:START},rk:0,rk0:0,rd:{},lv:1,cleared:false});
+const debts=()=>G.debt+G.owe,clock=h=>({d:Math.floor(h/24)+1,h:((h%24)+24)%24}),days=()=>clock(G.hr).d+' 天',sess=h=>h>=8&&h<15?'東京盤':h>=15&&h<21?'倫敦盤':h>=21||h<5?'紐約盤':'清晨';
 const net=()=>G.m+(pos?pos.stake*(1+Math.max(-1,pos.r)):0), level=v=>{let i=0;LEVELS.forEach((l,k)=>{if(v>=l[0])i=k});return i};
 
 /* ===== 24 小時行情：一段接一段，永遠不收盤。段落先決定好才開始走，不看玩家方向 ===== */
 let reg=null,queue=[],evT=9,guT=7,moved=0,lazyD=1;
-const bias=()=>Math.random()<.5-clamp((price-150)/80,-.25,.25)?1:-1;
+const bias=()=>Math.random()<.5-clamp((price-150)/30,-.35,.35)?1:-1;
 const trend=(d,T,v)=>({k:'trend',d,T:T||rnd(...TREND_SEC),v:v||rnd(...TREND),t:0,pull:rnd(1.6,3.4),pt:0,mv:0});
 const snap=(tot,T)=>({k:'snap',tot,T,t:0,p:0});
 function nextReg(){
   if(queue.length)return queue.shift();
-  if(reg&&reg.k==='trend'&&Math.random()<SNAP)return snap(-Math.sign(reg.mv||1)*Math.max(.008,Math.abs(reg.mv)*rnd(.5,1.15)),Math.random()<.35?.35:rnd(.9,1.7));
+  if(reg&&reg.k==='trend'&&Math.random()<SNAP)return snap(-Math.sign(reg.mv||1)*Math.max(.008,Math.abs(reg.mv)*rnd(.5,1.15)),Math.random()<.3?.8:rnd(1.3,2.4));
   if(Math.random()<.22)return {k:'chop',T:rnd(1.5,3.5),t:0};
   return trend(bias());
 }
@@ -532,21 +548,21 @@ function stepMarket(dt){
   if(g.k==='trend'){
     if(g.pt>0){g.pt-=dt;d=-g.d*g.v*.8*dt}else{d=g.d*g.v*(.7+.7*g.t/g.T)*dt;g.pull-=dt;if(g.pull<=0){g.pull=rnd(1.6,3.4);g.pt=rnd(.35,1)}}
     g.mv+=d;
-    if(pos&&pos.r>GREED&&Math.random()<GREED_KILL*dt)reg=snap(-pos.dir*(pos.r+1.15)/pos.lev,rnd(.5,1.4));
+    if(pos&&pos.r>GREED&&Math.random()<GREED_KILL*dt)reg=snap(-pos.dir*(pos.r+1.15)/pos.lev/SPEED,rnd(.9,1.8));
   } else if(g.k==='snap'){const p=Math.min(1,g.t/g.T),e=p*p;d=g.tot*(e-g.p);g.p=e}
   else if(g.k==='pin'){const p=clamp(g.t/g.T,0,1),e=p<.3?p/.3:1-(p-.3)/.7;d=g.a*(e-g.p);g.p=e}
-  price*=1+d+rnd(-1,1)*Math.sqrt(dt)*(g.k==='chop'?.0032:.0021);
+  price*=1+(d+rnd(-1,1)*Math.sqrt(dt)*(g.k==='chop'?.0025:.0017))*SPEED;
 }
 function events(dt){
   if((evT-=dt)<=0){
     evT=rnd(...EVENT_SEC);const k=Math.random();
-    if(k<.42){tick('📰 '+pick(NEWS));const d=Math.random()<.5?1:-1;if(Math.random()<.35){tick('🕳️ 跳空'+(d>0?'開高':'開低')+'！');price*=1+d*rnd(.004,.009);newCandle()}queue=[trend(d,rnd(2.5,5),rnd(.009,.014))];if(reg)reg.t=reg.T}
-    else if(k<.68&&reg&&reg.k!=='pin'){tick('📌 插針！');const back=reg;reg={k:'pin',a:(pos?-pos.dir:Math.random()<.5?1:-1)*rnd(.006,.014),T:.55,t:0,p:0};pin=1;if(back.k==='trend')queue.unshift(back)}
+    if(k<.42){tick('📰 '+pick(NEWS));const d=Math.random()<.5?1:-1;if(Math.random()<.35){tick('🕳️ 跳空'+(d>0?'開高':'開低')+'！');price*=1+d*rnd(.003,.006)*SPEED;newCandle()}queue=[trend(d,rnd(2.5,5),rnd(.006,.01))];if(reg)reg.t=reg.T}
+    else if(k<.68&&reg&&reg.k!=='pin'){tick('📌 插針！');const back=reg;reg={k:'pin',a:(pos?-pos.dir:Math.random()<.5?1:-1)*rnd(.004,.009),T:.55,t:0,p:0};pin=1;if(back.k==='trend')queue.unshift(back)}
     else redShow();
   }
   if((guT-=dt)<=0){
     if(call)endCall();
-    else{const d=Math.random()<.5?1:-1,right=Math.random()<GURU_RIGHT;call={d,right,from:price,foll:0};guT=rnd(6,8);queue=[trend(right?d:-d,guT-1.5)];tick('📣 發財姐：「'+(d>0?'要噴了！全力做多':'要崩了！快點放空')+'」')}
+    else{const d=Math.random()<.5?1:-1,right=Math.random()<GURU_RIGHT;call={d,right,from:price,foll:0};guT=rnd(6,8);queue=[trend(right?d:-d,guT-1.5)];if(reg)reg.t=reg.T;tick('📣 發財姐：「'+(d>0?'要噴了！全力做多':'要崩了！快點放空')+'」')}
   }
   if(G.dadT>0&&(G.dadT-=dt)<=0)dadCheck();
   if(G.ground>0){G.ground-=dt;if(G.ground<=0){G.ground=0;tick('📱 手機拿回來了')}ui()}
@@ -558,15 +574,15 @@ function endCall(){
   if(!ok&&call.foll>0){G.follow++;ach('follow')} if(!ok&&call.foll<0)ach('fade');
   call=null;guT=rnd(...GURU_SEC);ui();
 }
-function newCandle(){const c=cs[cs.length-1];cs.push({o:c?c.c:price,c:price,h:price,l:price});if(cs.length>70)cs.shift();cT=0;if(phase==='live')onCandle(c)}
+function newCandle(){const c=cs[cs.length-1];cs.push({o:c?c.c:price,c:price,h:price,l:price});if(cs.length>70)cs.shift();cT=0;if(phase==='live'){G.hr++;onCandle(c)}}
 function addPrice(dt){cT+=dt;if(!cs.length||cT>CANDLE)newCandle();const c=cs[cs.length-1];c.c=price;c.h=Math.max(c.h,price);c.l=Math.min(c.l,price)}
 function onCandle(c){
-  if(!c)return;const p=c.c/c.o-1,R=G.riv,o=G.rk;
-  R.nerd*=1.0034+rnd(-.012,.012); if(Math.random()<.12)lazyD=-lazyD; R.lazy*=Math.max(.1,1+lazyD*p*14);
+  if(!c)return;const p=c.c/c.o-1,R=G.riv,o=G.rk0;
+  R.nerd*=1.0034+rnd(-.012,.012); if(Math.random()<.12)lazyD=-lazyD; R.lazy*=Math.max(.1,1+lazyD*p*22);
   if(R.lazy<START*.15){R.lazy=START;tick('😴 懶人又跟家裡拿了 200 萬')}
-  R.guru=R.guru*(1+(call?call.d*p*6:0))+START*.003;
+  R.guru=R.guru*(1+(call?call.d*p*10:0))+START*.003;
   RIV.forEach(([k,n])=>{R[k]=clamp(R[k],0,3e7);if(!G.rd[k]&&R[k]>=GOAL){G.rd[k]=1;tick(n+'先到 2000 萬了……')}});
-  const me=net();G.rk=RIV.filter(([k])=>R[k]>me).length;
+  const me=net();G.rk=G.rk0=RIV.filter(([k])=>R[k]>me).length;
   if(G.t>20&&G.rk<o){if(G.rk===0){ach('first1');tick('🏆 你是全班第一！')}} else if(G.t>20&&G.rk>o){const a=RIV.filter(([k])=>R[k]>me).sort((a,b)=>R[a[0]]-R[b[0]])[0];tick('💨 被'+a[1]+'超車了')}
   if(call&&pos)call.foll+=pos.dir===call.d?1:-1;
   G.eq.push(Math.round(me));if(G.eq.length>900)G.eq=G.eq.filter((_,i)=>i%2===0);
@@ -579,14 +595,14 @@ const holdName=()=>{const r=pos.red;let n=r>=40?'傳家寶':r>=28?'存股':r>=17
 function open(dir){
   if(phase!=='live'||pos||G.ground||hold_())return;
   const stake=allIn?G.m:G.m*SMALL,lev=G.buddy?10:LEVELS[level(G.m)][2];
-  G.m-=stake;endGhost();pos={dir,stake,entry:price,lev,r:0,peak:0,peakT:0,t:0,red:0,nm:'短線',den:0,avg:0,at:0,bud:G.buddy};G.buddy=0;denial=false;lastSay=0;
+  G.m-=stake;endGhost();pos={dir,stake,entry:price,lev,r:0,peak:0,best:0,peakT:0,t:0,red:0,nm:'短線',den:0,avg:0,at:0,bud:G.buddy};G.buddy=0;denial=false;lastSay=0;
   if(allIn){G.allIns++;ach('allIn')} if(lev>=102){G.l102++;ach('kurumi')} ach('first');
   playClick();coins(dir>0?$('long'):$('short'),$('stage'),allIn?12:5);ui();
 }
 function add(){
   if(!pos||G.ground||hold_()||G.m<1e4)return;
   const a=G.m*SMALL;if(pos.r<0){pos.avg=1;G.avgs++;ach('avg');say('越跌越買，均價拉低就是勝利！')}else say('會贏的單，當然要加碼！');
-  pos.entry=(pos.entry*pos.stake+price*a)/(pos.stake+a);pos.stake+=a;G.m-=a;pos.r=pos.dir*(price/pos.entry-1)*pos.lev;pos.peak=Math.max(0,pos.r);pos.peakT=pos.t;
+  pos.entry=(pos.stake+a)/(pos.stake/pos.entry+a/price);pos.stake+=a;G.m-=a;pos.r=pos.dir*(price/pos.entry-1)*pos.lev;pos.peak=Math.max(0,pos.r);pos.peakT=pos.t;
   playClick();coins($('add'),$('stage'),6);ui();
 }
 function record(p,gain,how){G.n++;G.tr.unshift({t:G.t,d:p.dir,l:p.lev,s:p.stake,g:gain,h:how});G.tr.length=Math.min(60,G.tr.length)}
@@ -598,10 +614,10 @@ function close(){
   if(gain>=0){G.wins++;G.streak++;if(G.streak>=3)ach('streak');coins($('cash'),$('money'),gain>=1e6?14:6);burst('#ffc83a',24);buzz(30);
     if(gain>=1e6)big(gain);else playCoin();
     say(pick(['我果然是天才！','落袋為安！','再一單就好～']),gain>=1e6?'rich':'happy');tick((G.streak>=2?'🔥 '+G.streak+' 連勝！':'💰 落袋 ')+sgn(gain)+x2);
-    if(G.debt){const d=Math.min(G.debt,gain);G.debt-=d;G.m-=d;tick('🙏 朋友立刻討回 '+fmt(d))}
+    let left=gain;if(G.debt){const d=Math.min(G.debt,left);G.debt-=d;left-=d;G.m-=d;tick('🙏 朋友立刻討回 '+fmt(d))}if(G.owe&&left>0){const d=Math.min(G.owe,left);G.owe-=d;G.m-=d;tick('👨 爸爸扣走 '+fmt(d))}
   } else {G.cuts++;G.streak=0;playSlash();slash=1;burst('#46b964',20);say(pick(['好痛……但還活著。','砍了就不痛了……大概。']),'sweat');tick('✂️ 停損 '+sgn(gain));if(p.peak>.15)ach('swing')}
   if(p.bud)tick(gain>0?'🤓 學霸：「……算你還有救。」':'🤓 學霸：「我就知道。」');
-  G.top=Math.max(G.top,G.m);ui();afterTrade();
+  G.top=Math.max(G.top,G.m);ui();afterTrade(gain>0);
 }
 /* 出場後的「沒賣的話」：跟著盤即時跳，直到再進場、本來會爆倉、或過了 20 秒 */
 function ghostUi(dt){
@@ -614,18 +630,21 @@ function ghostUi(dt){
   if(g.t>20)endGhost();
 }
 function endGhost(){if(!ghost)return;const d=ghost.d||0;if(d>0){G.missed+=d;G.worst=Math.max(G.worst,d);if(d>=2e6)ach('early')}ghost=null;$('pnl').hidden=true}
-function afterTrade(){
+function afterTrade(won){
   const v=G.m;if(v>=GOAL&&!G.cleared){G.cleared=true;return end('win')}
-  if(v<5e4)return;
-  [['s400',4e6,'rich'],['s800',8e6,'sweat'],['s1200',1.2e7,'blood']].forEach(([k,x,f])=>{if(v>=x&&!G.done[k]&&!stOpen){if(k==='s400')ach('dbl');story(k,f)}});
+  if(v<5e4)return goBroke();
+  if(!won)return;const S=[['s400',4e6,'rich'],['s800',8e6,'sweat'],['s1200',1.2e7,'blood']].filter(x=>v>=x[1]&&!G.done[x[0]]);
+  if(S.length&&!stOpen){ach('dbl');const t=S.pop();S.forEach(x=>G.done[x[0]]=1);story(t[0],t[2])}
 }
+const RES=['wheel','steal','buddy','borrow'];
+function goBroke(){G.m=0;endGhost();if(RES.every(k=>G.used[k]))return end('home');phase='broke';if(!G.done.broke)story('broke','cry');ui()}
 let liqWhy='',liqTm=0,liqAt=0;
 function liq(){
   const p=pos;p.r=-1;price=p.entry*(1-p.dir/p.lev);addPrice(0);
   if(G.shield){G.shield--;G.m+=p.stake/2;record(p,-p.stake/2,'金牌');pos=null;denial=false;G.streak=0;shake();playSad();ach('saved');tick('🛡️ 免死金牌！救回 '+fmt(p.stake/2));say('差點就沒了……','cry');ui();return}
   G.liqs++;G.streak=0;record(p,-p.stake,'爆倉');ach('liq');if(denial)ach('aqDie');if(p.peak>.15)ach('swing');
-  const sec=Math.max(1,Math.round(p.t-p.peakT)),had=G.m+p.stake*(1+p.peak);
-  if(p.peak>.15)G.worst=Math.max(G.worst,p.stake*(1+p.peak));
+  const sec=Math.max(1,Math.round(p.t-p.peakT)),had=p.best||G.m+p.stake;
+  if(p.peak>.15)G.worst=Math.max(G.worst,had-G.m);
   liqWhy=[pin>0?'📌 被插針插到爆倉':denial?'🙈 嘴硬到最後一刻':'💀 第 '+G.liqs+' 次爆倉',p.peak>.15?sec+' 秒前你有 '+fmt(had):'早點砍，還能剩一半',p.stake];
   if(p.bud)tick('🤓 學霸：「我就知道。」');
   phase='boom';boomAt=0;denial=false;burst('#ff5a1f',70);playBoom();buzz([90,60,240]);shake();say(p.peak>.15?'剛剛明明可以跑……':'沒賣就不算賠……對吧？','blood');ui();
@@ -638,7 +657,7 @@ function liqShow(){
 }
 function liqHide(){
   if($('liqScreen').hidden)return;clearInterval(liqTm);$('liqScreen').hidden=true;pos=null;phase='live';
-  if(G.m<5e4){G.m=0;phase='broke';if(!G.done.broke)story('broke','cry');if(['wheel','steal','buddy','borrow'].every(k=>G.used[k]))return end('home')}
+  if(G.m<5e4)return goBroke();
   ui();
 }
 
@@ -654,18 +673,18 @@ $('wh').innerHTML=PZ.map((p,i)=>`<span style="transform:rotate(${i*45+22.5}deg) 
 let rot=0,won=null;
 $('bWheel').onclick=()=>{won=null;$('wheelP').textContent='不用錢，轉轉看。';$('spin').textContent='轉動！';$('spin').disabled=false;phase='wheel';ui()};
 $('spin').onclick=()=>{
-  if(won){const p=won;won=null;const v=p[2];if(p[2]==='s')G.shield++;if(p[2]==='d')G.dbl=1;
-    if(typeof v==='number'&&v>0)return saved('wheel',v,'🎡 轉到 '+p[0],'老天還是愛我的！','happy');
-    G.used.wheel=1;phase='broke';if(['wheel','steal','buddy','borrow'].every(k=>G.used[k]))return end('home');ui();return}
+  if(won){const p=won;won=null;const v=p[2];if(v==='s')G.shield++;if(v==='d')G.dbl=1;
+    if(v)return saved('wheel',v>0?v:2e5,'🎡 轉到 '+p[0],'老天還是愛我的！','happy');
+    phase='broke';if(RES.every(k=>G.used[k]))return end('home');ui();return}
   let r=rnd(0,PZ.reduce((a,p)=>a+p[3],0)),k=0;while((r-=PZ[k][3])>0&&k<7)k++;
-  ach('wheel');$('spin').disabled=true;$('wheelP').textContent='轉轉轉……';rot+=1800+((360-(k*45+rnd(8,37))-rot%360)+720)%360;$('wh').style.transform='rotate('+rot+'deg)';playClick();
-  setTimeout(()=>{won=PZ[k];const good=won[2];$('wheelP').textContent=good==='s'?'下次爆倉救回一半。但你現在還是沒錢。':good==='d'?'下次獲利翻倍。但你現在還是沒錢。':good?'拿去，再賠一次。':k===5?'爸爸看了你一眼，什麼都沒說。':'莊家永遠不會輸。';good?playFanfare():playSad();$('spin').textContent=good?'收下！':'認了……';$('spin').disabled=false},calm_?300:3500);
+  ach('wheel');G.used.wheel=1;$('spin').disabled=true;$('wheelP').textContent='轉轉轉……';rot+=1800+((360-(k*45+rnd(8,37))-rot%360)+720)%360;$('wh').style.transform='rotate('+rot+'deg)';playClick();
+  setTimeout(()=>{won=PZ[k];const good=won[2];$('wheelP').textContent=good==='s'?'下次爆倉救回一半，再送你 20 萬去爆。':good==='d'?'下次獲利翻倍，再送你 20 萬當本金。':good?'拿去，再賠一次。':k===5?'爸爸看了你一眼，什麼都沒說。':'莊家永遠不會輸。';good?playFanfare():playSad();$('spin').textContent=good?'收下！':'認了……';$('spin').disabled=false},calm_?300:3500);
 };
 function dadCheck(){
   if(Math.random()>CATCH){ach('lucky');tick('😮‍💨 爸爸看了錢包，沒發現……這次');return}
-  const fine=Math.min(G.m,G.dadAmt*2);G.m-=fine;G.ground=8;ach('caught');playBoom();shake();
+  const all=G.dadAmt*2,fine=Math.min(G.m,all);G.m-=fine;G.owe+=all-fine;G.ground=8;ach('caught');playBoom();shake();
   $('dadT').textContent='「'+pick(['錢包裡的錢呢？給我解釋清楚！','手機交出來。現在。','這個家的錢，不是給你拿去賭的！'])+'」';
-  $('dadL').innerHTML=`<li>💸 還錢加罰一倍：-${fmt(fine)}</li><li>📵 手機沒收 8 秒：不能下單，也不能平倉${pos?'。你還有單在跑':''}</li>`;
+  $('dadL').innerHTML=`<li>💸 還錢加罰一倍：-${fmt(all)}${all-fine>500?'。不夠的 '+fmt(all-fine)+'，以後賺了先扣':''}</li><li>📵 手機沒收 8 秒：不能下單，也不能平倉${pos?'。你還有單在跑':''}</li>`;
   $('dad').hidden=false;$('dadOk').focus();ui();
 }
 $('dadOk').onclick=()=>{$('dad').hidden=true;say('對不起……','cry');ui()};
@@ -696,7 +715,7 @@ function coins(a,b,n){if(calm_||!a.animate)return;const p=a.getBoundingClientRec
 /* ===== 結局 ===== */
 function sermon(){const g=G,L=[[g.maxRed,17,'🪤 凹單：最久套牢 '+g.maxRed+' 根才放手。市場謝謝你的耐心。'],[g.avgs,1,'🪤 攤平 '+g.avgs+' 次：你是在接飛刀。'],[g.allIns,2,'🎰 梭哈 '+g.allIns+' 次：膽子很大，本金很小。'],[g.l102,1,'🏎️ 102 倍開了 '+g.l102+' 次：動 1 円多就歸零。'],[g.liqs,1,'💥 爆倉 '+g.liqs+' 次：學費的另一種說法。'],[g.follow,1,'📣 跟發財姐的單賠 '+g.follow+' 次：她賺的是課程費。'],[g.steals,1,'👛 偷爸爸錢包：最可憐的永遠是爸爸。'],[g.missed,2e6,'🏃 太早跑少賺 '+fmt(g.missed)+'：你不是賠掉的，是嚇跑的。']].filter(x=>x[0]>=x[1]).sort((a,b)=>b[0]/b[1]-a[0]/a[1]).slice(0,3).map(x=>x[2]);return L.length?L:['😇 這局居然沒踩什麼雷……一定是運氣。']}
 function end(k){
-  if(pos){G.m+=pos.stake*(1+pos.r);record(pos,pos.stake*pos.r,'結算');pos=null}endGhost();phase='end';stHide();G.over=k!=='win';
+  if(pos){G.m+=pos.stake*(1+pos.r);record(pos,pos.stake*pos.r,'結算');if(pos.r>0)G.wins++;pos=null}endGhost();if(G.m>=GOAL&&!G.cleared){G.cleared=true;k='win'}if(k!=='win'){const d=Math.min(G.m,debts());G.m-=d;G.paid=d}phase='end';stHide();G.over=k!=='win';
   $('endF').innerHTML=faceSvg(k==='win'?'rich':G.m>START?'zen':'cry');
   $('endT').textContent=k==='win'?'2000 萬回來了':G.m<5e4?'回家吃自己':'帶 '+fmt(G.m)+' 收手';
   $('endP').textContent=k==='win'?(Object.keys(G.rd).length?'':'全班第一個到！')+'「……可是媽媽當年，也是在這裡停不下來的。」':G.m<5e4?'「……明天再來一次就好。」':G.m>START?'能收手的，都不是韭菜。你確定是你嗎？':'「還有剩，不算輸。」';
@@ -706,7 +725,7 @@ function end(k){
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{$('shareImg').src=shareCard(k==='win').toDataURL('image/png')});
 }
 const rate=()=>G.n?Math.round(G.wins/G.n*100)+'%':'--';
-const stats=()=>[['淨值',fmt(net())],['本局最高',fmt(G.top)],['時間',mmss(G.t)],['勝率',rate()+'（'+G.n+' 筆）'],['太早跑少賺',fmt(G.missed)],['最痛的一次',fmt(G.worst)],['爆倉',G.liqs+' 次']].map(l=>`<dt>${l[0]}</dt><dd><b>${l[1]}</b></dd>`).join('');
+const stats=()=>[['淨值',fmt(net())],['本局最高',fmt(G.top)],...(G.paid?[['還債',fmt(-G.paid)]]:debts()?[['欠債',fmt(debts())]]:[]),['看盤',days()+'（'+mmss(G.t)+'）'],['勝率',rate()+'（'+G.n+' 筆）'],['太早跑少賺',fmt(G.missed)],['最痛的一次',fmt(G.worst)],['爆倉',G.liqs+' 次']].map(l=>`<dt>${l[0]}</dt><dd><b>${l[1]}</b></dd>`).join('');
 const GAME_URL='https://mario-0729.github.io/mama2000/';
 const threads=v=>'https://www.threads.net/intent/post?text='+encodeURIComponent(v==='up'?'今天我也是韭菜戰士！👍\n淨值 '+fmt(net())+'（'+LEVELS[level(net())][1]+'）\n你也來試試：'+GAME_URL+'\n#韭菜戰士好玩':'我沒這個命……👎\n淨值剩 '+fmt(net())+'\n不信你來：'+GAME_URL+'\n#韭菜戰士沒這個命');
 function curve(c,x,y,w,h,lw){const d=G.eq.length>1?G.eq:[START,G.m],hi=Math.max(...d,START)*1.02,lo=Math.min(...d,START)*.95,X=i=>x+i/(d.length-1)*w,Y=v=>y+(hi-v)/(hi-lo||1)*h;
@@ -715,7 +734,7 @@ function shareCard(win){
   const W=1080,H=1350,k=document.createElement('canvas');k.width=W;k.height=H;const c=k.getContext('2d'),F='"Baloo 2","Noto Sans TC",sans-serif',T=(t,x,y,s,col,al)=>{c.font='800 '+s+'px '+F;c.fillStyle=col;c.textAlign=al||'center';c.fillText(t,x,y)};
   c.fillStyle='#ffd6e8';c.fillRect(0,0,W,H);c.fillStyle='#fff7fb';c.beginPath();c.roundRect(50,50,W-100,H-100,48);c.fill();c.lineWidth=8;c.strokeStyle='#ff8fbb';c.stroke();
   T('韭菜戰士・媽媽的 2000 萬',W/2,150,50,'#e0327a');T(win?'2000 萬回來了':G.m<5e4?'回家吃自己':'今天先收手',W/2,250,74,'#4a2038');T('¥'+Math.round(net()).toLocaleString('en-US'),W/2,390,112,win?'#c98900':'#e0327a');
-  T('起始 200 萬・用時 '+mmss(G.t),W/2,455,34,'#855069');
+  T('起始 200 萬・看盤 '+days()+'・'+mmss(G.t),W/2,455,34,'#855069');
   [['交易',G.n+' 筆'],['勝率',rate()],['爆倉',G.liqs+' 次'],['太早跑少賺',fmt(G.missed)],['最痛的一次',fmt(G.worst)],['成就',Object.keys(G.ach).length+'／'+Object.keys(ACH).length]].forEach((t,i)=>{const x=90+(i%3)*310,y=510+(i>2?175:0);c.fillStyle='#4a2038';c.beginPath();c.roundRect(x,y,280,150,24);c.fill();T(t[0],x+24,y+52,30,'#ffd97a','left');T(t[1],x+24,y+115,44,'#fff','left')});
   c.fillStyle='#fff';c.beginPath();c.roundRect(90,880,900,250,24);c.fill();curve(c,120,910,840,190,8);
   T(LEVELS[level(net())][1],W/2,1195,40,'#4a2038');T('K 線是模擬的，錢是假的，非投資建議',W/2,1240,26,'#855069');T('來玩 ▸ mario-0729.github.io/mama2000',W/2,1280,26,'#e0327a');return k;
@@ -728,18 +747,18 @@ function face(f){if(f&&f!==curF){curF=f;$('face').innerHTML=faceSvg(f)}}
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function shake(){const s=$('stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
 function head(){
-  const v=net(),i=level(v);G.top=Math.max(G.top,v);$('money').textContent=fmt(v);$('fill').style.width=clamp(v/GOAL*100,1,100)+'%';
+  const v=net(),i=level(v),K=clock(G.hr);$('clkA').textContent='美元/日圓';$('clkB').textContent='第 '+K.d+' 天 '+String(K.h).padStart(2,'0')+':00 '+sess(K.h);G.top=Math.max(G.top,v);if(!denial){$('money').textContent=fmt(v);$('fill').style.width=clamp(v/GOAL*100,1,100)+'%'}
   $('lvl').textContent=LEVELS[i][1]+'・'+(pos?pos.lev:G.buddy?10:LEVELS[level(G.m)][2])+'x';
-  const a=RIV.filter(([k])=>G.riv[k]>v).sort((a,b)=>G.riv[a[0]]-G.riv[b[0]])[0];$('duel').textContent='第 '+(G.rk+1)+' 名'+(a?'・'+a[1]+' '+fmt(G.riv[a[0]]):'・全班最強');
-  if(phase==='live'&&i>G.lv){G.lv=i;tick('⬆️ '+LEVELS[i][1]+'，槓桿升到 '+LEVELS[i][2]+'x')}
+  G.rk=RIV.filter(([k])=>G.riv[k]>v).length;const a=RIV.filter(([k])=>G.riv[k]>v).sort((a,b)=>G.riv[a[0]]-G.riv[b[0]])[0];$('duel').textContent='第 '+(G.rk+1)+' 名'+(a?'・'+a[1]+' '+fmt(G.riv[a[0]]):'・全班最強');
+  const j=level(G.m);if(phase==='live'&&!pos&&j>G.lv){const i=j;G.lv=j;tick('⬆️ '+LEVELS[i][1]+'，槓桿升到 '+LEVELS[i][2]+'x')}
 }
 function ui(){
   head();['intro','broke','wheel','end'].forEach(i=>$(i).hidden=phase!==i);
-  const g=G.ground>0;$('ground').hidden=!g;$('pick').hidden=g||!!pos;$('hold').hidden=g||!pos;
-  if(g)$('ground').textContent='📵 手機被沒收（'+Math.ceil(G.ground)+'）';
+  const bm=phase==='boom',g=G.ground>0||bm;$('ground').hidden=!g;$('pick').hidden=g||!!pos;$('hold').hidden=g||!pos;
+  if(bm)$('ground').textContent='💀 強制平倉中……';else if(g)$('ground').textContent='📵 手機被沒收（'+Math.ceil(G.ground)+'）';
   $('sSmall').setAttribute('aria-pressed',!allIn);$('sAll').setAttribute('aria-pressed',allIn);$('sSmall').textContent='小玩 '+fmt(G.m*SMALL);$('sAll').textContent='梭哈 '+fmt(G.m);
   if(pos){const can=G.m>=1e4;$('add').disabled=!can;$('add').textContent=can?(pos.r<0?'攤平 ':'加碼 ')+fmt(G.m*SMALL):'沒錢加碼了'}
-  else if(phase==='live')$('info').textContent=call?'📣 發財姐：'+(call.d>0?'全力做多！':'快點放空！')+'（'+G.gr+' 對 '+G.gw+' 錯）':G.buddy?'🤓 下一單只准 10 倍':(G.shield?'🛡️ 免死金牌 ':'')+(G.dbl?'✨ 下次獲利翻倍 ':'')+(G.debt?'🙏 欠朋友 '+fmt(G.debt):'');
+  else if(phase==='live')$('info').textContent=call?'📣 發財姐：'+(call.d>0?'全力做多！':'快點放空！')+'（'+G.gr+' 對 '+G.gw+' 錯）':G.buddy?'🤓 下一單只准 10 倍':(G.shield?'🛡️ 免死金牌 ':'')+(G.dbl?'✨ 下次獲利翻倍 ':'')+(debts()?'🙏 欠債 '+fmt(debts())+'，賺了先扣':'');
   $('pnl').hidden=!pos&&!ghost;
   if(phase==='broke'){[['bWheel','wheel'],['bSteal','steal'],['bBuddy','buddy'],['bBorrow','borrow']].forEach(([b,k])=>$(b).hidden=!!G.used[k]);$('brokeP').textContent='每招只能用一次。要怎麼翻身？'}
 }
@@ -752,15 +771,17 @@ function holdUi(){
   if(G.m>=1e4)$('add').textContent=(up?'加碼 ':'攤平 ')+fmt(G.m*SMALL);
   $('info').textContent=(p.dir>0?'做多 ▲ ':'做空 ▼ ')+p.lev+'x・'+fmt(p.stake)+(p.nm!=='短線'?'・'+p.nm:'');
   if(G.top<net())G.top=net();
+  if(!G.cleared&&net()>=GOAL&&!p.gl){p.gl=1;tick('🏁 現在落袋，就是 2000 萬！')}
   face(denial?'zen':r>.9?'rich':r>=0?'happy':r>-.5?'sweat':'blood');
   if(p.up!==up){p.up=up;lastSay=-9}
   if(p.t-lastSay>2.4){lastSay=p.t;$('say').textContent=denial?pick(['我沒在看。','沒看到就沒發生。']):pick(r>1.2?['再凹一下就好……','現在賣是笨蛋吧？','還會漲，我感覺得到。'].map(t=>p.dir<0?t.replace('漲','跌'):t):r>.3?['看吧！我就說！','再等一下～','才賺這樣？']:r>=0?['要來了要來了！','這次絕對會中！']:r>-.5?['只是回檔而已……','等等就回來了。','沒賣就不算賠……']:['拜託反彈一下……','不要看……不要看……','心跳好快……手一直在抖……'])}
 }
 function burst(col,n){for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(60,420);parts.push({x:tip.x,y:tip.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,t:0,l:rnd(.5,1.1),s:rnd(3,9),c:Math.random()<.4?'#ffd97a':col})}}
+let topY=0;
 const cv=$('cv'),cx=cv.getContext('2d'),tip={x:0,y:0};let CW=0,CH=0;
 const ro=new ResizeObserver(()=>{const d=Math.min(2.5,devicePixelRatio||1);CW=cv.clientWidth;CH=cv.clientHeight;cv.width=CW*d;cv.height=CH*d;cx.setTransform(d,0,0,d,0,0)});ro.observe(cv);
 function hline(y,col,txt,w,dash){
-  cx.strokeStyle=col;cx.lineWidth=w;cx.setLineDash(dash||[]);cx.beginPath();cx.moveTo(0,y);cx.lineTo(CW,y);cx.stroke();cx.setLineDash([]);
+  cx.strokeStyle=col;cx.lineWidth=w;cx.setLineDash(dash||[]);cx.beginPath();cx.moveTo(0,y);cx.lineTo(CW-50,y);cx.stroke();cx.setLineDash([]);
   cx.font='900 14px "Noto Sans TC",sans-serif';const tw=cx.measureText(txt).width+14;cx.fillStyle=col;cx.beginPath();cx.roundRect(6,y-11,tw,22,8);cx.fill();cx.fillStyle='#fff';cx.textAlign='left';cx.textBaseline='middle';cx.fillText(txt,13,y+1);
 }
 function leek(x,y,h,sway,sad){
@@ -774,23 +795,31 @@ function leek(x,y,h,sway,sad){
 }
 function draw(dt,now){
   if(!CW)return; cx.clearRect(0,0,CW,CH);
-  const gap=clamp(CW/30,12,20),tipX=CW*.7,vis=Math.ceil(tipX/gap)+1,s=cs.slice(-vis),P=pos||(ghost&&{...ghost.p,exit:ghost.x});
+  const gap=clamp(CW/30,11,20),tipX=CW-50-clamp(CW*.13,44,90),vis=Math.ceil(tipX/gap)+1,s=cs.slice(-vis),P=pos||(ghost&&{...ghost.p,exit:ghost.x});
   let lo=Math.min(...s.map(c=>c.l)),hi=Math.max(...s.map(c=>c.h)),lp=0;
   if(P){lp=P.entry*(1-P.dir/P.lev);const q=pos&&!denial?lp:P.exit||P.entry;lo=Math.min(lo,q,P.entry);hi=Math.max(hi,q,P.entry)}
-  const need=price*.012;if(hi-lo<need){const m=(hi+lo)/2;lo=m-need/2;hi=m+need/2}
+  const need=price*.008;if(hi-lo<need){const m=(hi+lo)/2;lo=m-need/2;hi=m+need/2}
   if(!view)view={lo,hi};const k=1-Math.exp(-dt*7);view.lo+=(lo-view.lo)*k;view.hi+=(hi-view.hi)*k;
-  const top=CH*.4,bot=Math.max(48,CH*.15),Y=v=>top+(view.hi-v)/(view.hi-view.lo)*(CH-top-bot);
-  cx.strokeStyle='#ffe0ec';cx.lineWidth=2;for(let i=1;i<6;i++){cx.beginPath();cx.moveTo(0,CH*i/6);cx.lineTo(CW,CH*i/6);cx.stroke()}
+  const eq=net(),h=clamp(34+30*Math.sqrt(Math.max(0,eq)/START),34,Math.max(40,Math.min(96,CH*.27))),top=(pos||ghost?92:34)+h*.95,bot=66;
+  topY=topY?topY+(top-topY)*k:top;const Y=v=>topY+(view.hi-v)/(view.hi-view.lo)*(CH-topY-bot),AX=CW-50;
+  const span=view.hi-view.lo,raw_=span/((CH-topY-bot)/44),mag=10**Math.floor(Math.log10(raw_)),st=[1,2,5,10].map(x=>x*mag).find(x=>x>=raw_);
+  cx.font='700 11px "Baloo 2",sans-serif';cx.textBaseline='middle';cx.textAlign='left';cx.lineWidth=1.5;cx.strokeStyle='#ffe3ee';
+  const v0=view.lo-(bot-20)/(CH-topY-bot)*span,v1=view.hi+(topY-20)/(CH-topY-bot)*span;
+  for(let v=Math.ceil(v0/st)*st;v<v1;v+=st){const y=Y(v);if(y<30||y>CH-28)continue;cx.beginPath();cx.moveTo(0,y);cx.lineTo(AX,y);cx.stroke();cx.fillStyle='#a5768d';cx.fillText(v.toFixed(st<.1?2:st<1?1:0),AX+6,y)}
+  cx.textAlign='center';
+  s.forEach((c,i)=>{const n=G.hr-(s.length-1-i),t=clock(n).h;if(t%6)return;const x=tipX-(s.length-1-i)*gap;cx.beginPath();cx.moveTo(x,28);cx.lineTo(x,CH-22);cx.stroke();cx.fillStyle='#a5768d';if(x>18)cx.fillText(t?String(t).padStart(2,'0')+':00':'第'+clock(n).d+'天',x,CH-11)});
+  cx.strokeStyle='#ffb9d4';cx.beginPath();cx.moveTo(AX,28);cx.lineTo(AX,CH-22);cx.lineTo(0,CH-22);cx.stroke();
   const r=pos?pos.r:0,near=danger();
-  if(P&&near>0){const y=Y(lp),g=.12+near*.4*(.7+.3*Math.sin(now/90));cx.fillStyle='rgba(209,31,58,'+g+')';P.dir>0?cx.fillRect(0,y,CW,CH-y):cx.fillRect(0,0,CW,y)}
+  if(P&&near>0){const y=Y(lp),g=.12+near*.4*(.7+.3*Math.sin(now/90));cx.fillStyle='rgba(209,31,58,'+g+')';P.dir>0?cx.fillRect(0,y,AX,CH-22-y):cx.fillRect(0,0,AX,y)}
   s.forEach((c,i)=>{const x=tipX-(s.length-1-i)*gap,up=c.c>=c.o,col=up?'#e0327a':'#2b78cf';cx.strokeStyle=cx.fillStyle=col;cx.lineWidth=2;cx.beginPath();cx.moveTo(x,Y(c.h));cx.lineTo(x,Y(c.l));cx.stroke();
-    const a=Y(Math.max(c.o,c.c)),b=Y(Math.min(c.o,c.c));cx.beginPath();cx.roundRect(x-gap*.36,a,gap*.72,Math.max(3,b-a),3);cx.fill()});
+    const a=Y(Math.max(c.o,c.c)),b=Y(Math.min(c.o,c.c));cx.beginPath();cx.roundRect(x-gap*.36,a,gap*.72,Math.max(3,b-a),2.5);cx.fill()});
+  cx.strokeStyle='#f0a800';cx.lineWidth=2.5;cx.lineJoin='round';cx.beginPath();const B=cs.length-s.length;s.forEach((c,i)=>{const a=cs.slice(Math.max(0,B+i-6),B+i+1),m=a.reduce((t,z)=>t+z.c,0)/a.length,x=tipX-(s.length-1-i)*gap;i?cx.lineTo(x,Y(m)):cx.moveTo(x,Y(m))});cx.stroke();
   if(P){const ex=P.exit;hline(Y(ex||P.entry),ex?'#a8620a':'#4a2038',(ex?'出場 ':'進場 ')+(ex||P.entry).toFixed(2),2,[6,5]);if(pos&&!denial)hline(Y(lp),'#d11f3a','爆倉 '+lp.toFixed(2),3+near*4)}
   const ty=Y(price);tip.x=tipX;tip.y=ty;
-  if(phase!=='boom'){const eq=net(),h=clamp(34+30*Math.sqrt(Math.max(0,eq)/START),34,Math.max(36,Math.min(120,CH*.4-58)));
+  if(phase!=='boom'){
     leek(tipX,ty+2,h,Math.sin(sway*3.8)*.6,r<-.4);
     if(slash>0){slash-=dt*2.5;cx.strokeStyle='#fff';cx.lineWidth=10*slash+1;cx.beginPath();cx.moveTo(tipX-60,ty-h*.75);cx.lineTo(tipX+60,ty-h*.45);cx.stroke()}}
-  cx.fillStyle='#4a2038';cx.beginPath();cx.roundRect(CW-70,ty-12,66,24,8);cx.fill();cx.fillStyle='#fff';cx.font='800 15px "Baloo 2",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(price.toFixed(2),CW-37,ty+1);
+  cx.fillStyle='#4a2038';cx.beginPath();cx.roundRect(AX-3,ty-11,50,22,6);cx.fill();cx.fillStyle='#fff';cx.font='800 13px "Baloo 2",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(price.toFixed(2),AX+22,ty+1);
   if(phase==='boom'&&boomAt<.5){cx.fillStyle='rgba(255,'+Math.round(220-boomAt*300)+',120,'+(1-boomAt*2)+')';cx.beginPath();cx.arc(tip.x,tip.y,30+boomAt*420,0,7);cx.fill()}
   parts=parts.filter(p=>(p.t+=dt)<p.l);parts.forEach(p=>{p.vy+=700*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;cx.globalAlpha=1-p.t/p.l;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.s,0,7);cx.fill()});cx.globalAlpha=1;
   $('stage').classList.toggle('danger',phase==='boom'||near>.2);
@@ -804,9 +833,10 @@ function frame(now){
   if(phase==='live'&&!hold_()){
     G.t+=dt;stepMarket(dt);if(pin>0)pin-=dt;events(dt);addPrice(dt);
     if(redT>0&&(redT-=dt)<=0)$('red').hidden=true;
-    if(pos&&phase==='live'){const p=pos;p.t+=dt;p.r=p.dir*(price/p.entry-1)*p.lev;if(p.r>p.peak){p.peak=p.r;p.peakT=p.t}if(p.r<=-1)liq();else{holdUi();heart(dt,danger())}}
+    if(pos&&phase==='live'){const p=pos;p.t+=dt;p.r=p.dir*(price/p.entry-1)*p.lev;p.peak=Math.max(p.peak,p.r);if(net()>=p.best||!p.best){p.best=net();p.peakT=p.t}if(hold_());else if(p.r<=-1)liq();else{holdUi();heart(dt,danger())}}
     else if(ghost)ghostUi(dt);
-    if(!pos&&(idleT+=dt)>7){idleT=0;if(!ghost)say(pick(['又動了！剛剛要是有上車……','還在等什麼？','這根不追，會後悔。','大家都在賺，只有我在看。']),'sweat')}else if(pos)idleT=0;
+    if(phase==='live'&&!pos&&!hold_()&&(G.m<5e4||(G.m>=GOAL&&!G.cleared)))afterTrade();
+    if(!pos&&(idleT+=dt)>7){idleT=0;if(!ghost)say(pick(['又動了！剛剛要是有上車……','還在等什麼？','這根不追，會後悔。','大家都在賺，只有我在看。',...(clock(G.hr).h<5?['凌晨了……再看一根就睡。']:[])]),'sweat')}else if(pos)idleT=0;
   } else if(phase==='boom'&&boomAt<1.3&&(boomAt+=dt)>=1.3)liqShow();
   sway+=dt;draw(dt,now);requestAnimationFrame(frame);
 }
