@@ -66,7 +66,7 @@ canvas{display:block}
 #cut.scare{background:#2a0a1c;border-color:var(--liq)}
 #cut .f{position:absolute;left:4%;top:-8%;height:128%;aspect-ratio:1;transform:rotate(5deg)}
 #cut.scare .f{animation:tr .08s infinite}
-#cut b{position:absolute;left:55%;right:20px;top:0;bottom:0;display:grid;place-items:center;text-align:center;color:#fff;font:900 clamp(22px,6.6vw,40px)/1.2 var(--body)}
+#cut b{position:absolute;left:55%;right:20px;top:0;bottom:0;display:grid;place-items:center;text-align:center;color:#fff;font:900 clamp(18px,5.8vw,40px)/1.2 var(--body);white-space:nowrap}
 @keyframes cutin{0%{translate:-110% 0}14%,82%{translate:0 0}100%{translate:110% 0}}
 @keyframes tr{50%{translate:3px -2px}}
 #face{animation:br 2.6s ease-in-out infinite;transform-origin:50% 100%}
@@ -810,7 +810,7 @@ function holdUi(){
   if(!G.cleared&&net()>=GOAL&&!p.gl){p.gl=1;tick('🏁 現在落袋，就是 2000 萬！')}
   face(denial?'zen':r>.9?'rich':r>=0?'happy':r>-.5?'sweat':'blood');
   if(p.up!==up){p.up=up;lastSay=-9}
-  if(p.t-lastSay>2.4){lastSay=p.t;$('say').textContent=denial?pick(['我沒在看。','沒看到就沒發生。']):pick(r>1.2?['再凹一下就好……','現在賣是笨蛋吧？','還會漲，我感覺得到。'].map(t=>p.dir<0?t.replace('漲','跌'):t):r>.3?['看吧！我就說！','早知道就六貸歐印！','再等一下～','才賺這樣？']:r>=0?['要來了要來了！','這次絕對會中！']:r>-.5?['只是回檔而已……','等等就回來了。','帳面回吐不等於虧損！','沒賣就不算賠……']:['拜託反彈一下……','媽媽我錯了……','不要看……不要看……','心跳好快……手一直在抖……'])}
+  if(p.t-lastSay>2.4){lastSay=p.t;$('say').textContent=denial?pick(['我沒在看。','沒看到就沒發生。']):pick(r>1.2?['再凹一下就好……','現在賣是笨蛋吧？','還會漲，我感覺得到。'].map(t=>p.dir<0?t.replace('漲','跌'):t):r>.3?['看吧！我就說！','早知道就六貸歐印！','再等一下～','才賺這樣？']:r>=0?['要來了要來了！','這次絕對會中！']:r>-.5?[p.dir>0?'只是回檔而已……':'只是反彈而已……','等等就回來了。','帳面回吐不等於虧損！','沒賣就不算賠……']:[p.dir>0?'拜託反彈一下……':'拜託跌一下……','媽媽我錯了……','不要看……不要看……','心跳好快……手一直在抖……'])}
 }
 function burst(col,n){for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(60,420);parts.push({x:tip.x,y:tip.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,t:0,l:rnd(.5,1.1),s:rnd(3,9),c:Math.random()<.4?'#ffd97a':col})}}
 let topY=0;
