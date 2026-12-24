@@ -62,6 +62,23 @@ canvas{display:block}
 #ticker span{display:inline-block;max-width:100%;background:var(--ink);color:#fff;border-radius:12px;padding:5px 12px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 #red{position:absolute;width:62px;height:62px;padding:0;background:var(--liq);color:#ffe28a;border:3px solid var(--gold);border-radius:12px;font-size:26px;font-weight:900;animation:bob .5s infinite alternate}
 @keyframes bob{to{transform:translateY(-10px) rotate(6deg)}}
+#cut{position:absolute;left:-14px;right:-14px;bottom:44px;height:min(44%,190px);background:var(--long);border:solid #fff;border-width:5px 0;transform:rotate(-5deg);pointer-events:none;overflow:hidden;animation:cutin 1.5s both}
+#cut.scare{background:#2a0a1c;border-color:var(--liq)}
+#cut .f{position:absolute;left:4%;top:-8%;height:128%;aspect-ratio:1;transform:rotate(5deg)}
+#cut.scare .f{animation:tr .08s infinite}
+#cut b{position:absolute;left:46%;right:18px;top:0;bottom:0;display:grid;place-items:center;text-align:center;color:#fff;font:900 clamp(24px,7.4vw,40px)/1.15 var(--body)}
+@keyframes cutin{0%{translate:-110% 0}14%,82%{translate:0 0}100%{translate:110% 0}}
+@keyframes tr{50%{translate:3px -2px}}
+#face{animation:br 2.6s ease-in-out infinite;transform-origin:50% 100%}
+#face.up{animation:hop .5s ease-in-out infinite alternate}
+#face.scare{animation:tr .09s infinite}
+@keyframes br{50%{transform:scale(1.025,.985)}}
+@keyframes hop{to{transform:translateY(-6px)}}
+#pnl.bump b{animation:bump .4s}
+#pnl.shiver b{animation:tr .1s infinite}
+@keyframes bump{35%{transform:scale(1.35)}}
+#cash.hot{background:linear-gradient(100deg,var(--gold) 38%,#fff3c4 50%,var(--gold) 62%) 0 0/300% 100%;animation:shine 1.1s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
 #win{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;color:var(--gold);font:italic 900 52px/1 var(--display);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;animation:slam .3s cubic-bezier(.2,1.6,.5,1)}
 #win b{font-size:40px;color:#fff}
 @keyframes slam{from{transform:scale(3);opacity:0}}
@@ -220,6 +237,7 @@ details ol{text-align:left;margin:4px 0;padding-left:22px}
     <div id="clk"><span id="clkA"></span><span id="clkB"></span></div>
     <div id="pnl" hidden><small></small><b></b></div>
     <button id="red" aria-label="搶紅包" hidden>¥</button>
+    <div id="cut" hidden><div class="f"></div><b></b></div>
     <div id="win" hidden><span></span><b></b></div>
     <div id="ticker" role="status"><span></span></div>
   </div>
@@ -266,7 +284,7 @@ details ol{text-align:left;margin:4px 0;padding-left:22px}
   </div>
 
   <div class="sheet" id="dad" hidden>
-    <div class="f"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M17 56C12 18 34 9 50 9s38 9 33 47z" fill="#4a3a3a"/><ellipse cx="50" cy="56" rx="31" ry="33" fill="#f6cdb4"/><path d="M20 46C24 28 34 24 50 24s26 4 30 22C70 36 60 33 50 33s-20 3-30 13z" fill="#4a3a3a"/><path d="M26 43L45 51M74 43L55 51" stroke="#3a2a2a" stroke-width="5" stroke-linecap="round"/><circle cx="37" cy="59" r="9.5" fill="#fff" stroke="#3a2a2a" stroke-width="2.5"/><circle cx="63" cy="59" r="9.5" fill="#fff" stroke="#3a2a2a" stroke-width="2.5"/><path d="M46.500 58h7" stroke="#3a2a2a" stroke-width="2.5"/><circle cx="39" cy="59" r="2.6" fill="#3a2a2a"/><circle cx="61" cy="59" r="2.6" fill="#3a2a2a"/><path d="M34 72q16-8 32 0l-3 4q-13-5-26 0z" fill="#4a3a3a"/><path d="M41 83q9-8 18 0" stroke="#8a3040" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M76 20l10 6M86 18l-8 11M88 24l-9-2" stroke="#d11f3a" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="f"><svg viewBox="-9 0 118 118" xmlns="http://www.w3.org/2000/svg"><path d="M-2 118Q2 96 34 92H66Q98 96 102 118Z" fill="#5a6b8c"/><path d="M34 92L50 110L66 92L60 84H40Z" fill="#fff"/><path d="M46 101h8l3 17H43z" fill="#d11f3a"/><path d="M17 56C12 18 34 9 50 9s38 9 33 47z" fill="#4a3a3a"/><ellipse cx="50" cy="56" rx="31" ry="33" fill="#f6cdb4"/><path d="M20 46C24 28 34 24 50 24s26 4 30 22C70 36 60 33 50 33s-20 3-30 13z" fill="#4a3a3a"/><path d="M26 43L45 51M74 43L55 51" stroke="#3a2a2a" stroke-width="5" stroke-linecap="round"/><circle cx="37" cy="59" r="9.5" fill="#fff" stroke="#3a2a2a" stroke-width="2.5"/><circle cx="63" cy="59" r="9.5" fill="#fff" stroke="#3a2a2a" stroke-width="2.5"/><path d="M46.500 58h7" stroke="#3a2a2a" stroke-width="2.5"/><circle cx="39" cy="59" r="2.6" fill="#3a2a2a"/><circle cx="61" cy="59" r="2.6" fill="#3a2a2a"/><path d="M34 72q16-8 32 0l-3 4q-13-5-26 0z" fill="#4a3a3a"/><path d="M41 83q9-8 18 0" stroke="#8a3040" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M76 20l10 6M86 18l-8 11M88 24l-9-2" stroke="#d11f3a" stroke-width="3" stroke-linecap="round"/></svg></div>
     <h1 style="font-size:28px" id="dadT"></h1><ul class="box" id="dadL"></ul>
     <button class="big go" id="dadOk">對不起……我不會再拿了</button>
   </div>
@@ -333,56 +351,60 @@ details ol{text-align:left;margin:4px 0;padding-left:22px}
 <script>
 {
 const $=i=>document.getElementById(i),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),calm_=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* ===== 女主角（沿用原遊戲） ===== */
+/* ===== 女主角（全部用 SVG 畫） ===== */
   function faceSvg(st) {
-    const hair = '#6b2f4a', skin = '#ffe7da', ink = '#3a1a2a', lip = '#b0405e';
-    const blush = '<ellipse cx="29" cy="68" rx="5.5" ry="3" fill="#ff9bb8" opacity=".65"/><ellipse cx="71" cy="68" rx="5.5" ry="3" fill="#ff9bb8" opacity=".65"/>';
-    const dot = function (x) { return '<ellipse cx="' + x + '" cy="58" rx="4.5" ry="6" fill="' + ink + '"/><circle cx="' + (x - 1.6) + '" cy="55.5" r="1.7" fill="#fff"/>'; };
-    let eyes = '', mouth = '', extra = '', front = '';
+    const scare = st === 'blood', hair = scare ? '#3d1a33' : '#6b2f4a', shade = scare ? '#24091f' : '#4e1f37', shine = scare ? '#6d3a62' : '#a8587c';
+    const skin = scare ? '#f3e3ee' : '#ffe9dd', neck = scare ? '#d3b6cc' : '#f7cdbb', ink = '#3a1a2a', lip = '#b0405e';
+    const blush = '<g fill="#ff8fae" opacity=".55"><ellipse cx="28" cy="69" rx="6" ry="3.4"/><ellipse cx="72" cy="69" rx="6" ry="3.4"/></g><path d="M25 70l2-3M29 70l2-3M69 70l2-3M73 70l2-3" stroke="#e8607f" stroke-width="1.1" stroke-linecap="round"/>';
+    const eye = x => `<ellipse cx="${x}" cy="59" rx="5.6" ry="7.6" fill="${ink}"/><ellipse cx="${x}" cy="62" rx="3.8" ry="3.8" fill="#c0427a"/><circle cx="${x - 1.8}" cy="55.6" r="2.3" fill="#fff"/><circle cx="${x + 2.2}" cy="62.6" r="1.1" fill="#fff"/><path d="M${x - 7} 54.500Q${x} 47.500 ${x + 7} 54.500" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+    const brow = d => `<path d="M31 ${46 + d}Q37 ${43 - d} 43 ${45 - d}M69 ${46 + d}Q63 ${43 - d} 57 ${45 - d}" stroke="${hair}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+    const line = (d, w = 3) => `<path d="${d}" stroke="${ink}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const drop = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0C-5 8-5 14 0 15C5 14 5 8 0 0Z" fill="#8fd0ff" stroke="#3a8fd8" stroke-width="1.2"/>`;
+    let eyes, mouth, front = '', extra = '';
     if (st === 'happy') {
-      eyes = '<path d="M33 60 Q38 52 43 60 M57 60 Q62 52 67 60" stroke="' + ink + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
-      mouth = '<path d="M42 71 Q50 82 58 71 Z" fill="' + lip + '"/>' + blush;
+      eyes = brow(0) + line('M31.500 60Q38 51 44.500 60M55.500 60Q62 51 68.500 60', 3.2);
+      mouth = `<path d="M41 70Q50 73 59 70Q57 82 50 82Q43 82 41 70Z" fill="${lip}"/><path d="M45 79Q50 75.500 55 79Q53 82 50 82Q47 82 45 79Z" fill="#ff8fa8"/>` + blush;
     } else if (st === 'rich') {
-      eyes = '<text x="38" y="64" font-size="17" font-weight="900" text-anchor="middle" fill="#ffb000" stroke="#9a5b00" stroke-width="1">¥</text><text x="62" y="64" font-size="17" font-weight="900" text-anchor="middle" fill="#ffb000" stroke="#9a5b00" stroke-width="1">¥</text>';
-      mouth = '<path d="M38 70 Q50 86 62 70 Z" fill="' + lip + '"/><path d="M41 71 L59 71" stroke="#fff" stroke-width="2.5"/>' + blush;
-      extra = '<path d="M14 40 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z M86 72 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" fill="#ffc83a"/>';
+      const y = x => `<circle cx="${x}" cy="59" r="8.6" fill="#ffd34d" stroke="#d99000" stroke-width="1.6"/><path d="M${x - 4} 53.500L${x} 59L${x + 4} 53.500M${x} 59V65M${x - 3.8} 60H${x + 3.8}M${x - 3.8} 62.800H${x + 3.8}" stroke="#8a4f00" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
+      eyes = brow(0) + y(38) + y(62);
+      mouth = `<path d="M37 70Q50 74 63 70Q61 85 50 85Q39 85 37 70Z" fill="${lip}"/><path d="M39 71.500Q50 74.500 61 71.500L60 75Q50 77.500 40 75Z" fill="#fff"/><path d="M58 82q3 2 2 6" stroke="#8fd0ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>` + blush;
+      extra = '<g fill="#ffc83a" stroke="#fff" stroke-width="1"><path d="M8 34l2.500 7 7 2.500-7 2.500-2.500 7-2.500-7-7-2.500 7-2.500z"/><path d="M94 66l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>';
     } else if (st === 'sweat') {
-      eyes = dot(38) + dot(62) + '<path d="M31 50 L43 46 M69 50 L57 46" stroke="' + hair + '" stroke-width="2.5" stroke-linecap="round"/>';
-      mouth = '<path d="M42 75 Q46 71 50 75 Q54 79 58 75" stroke="' + lip + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
-      extra = '<path d="M83 40 C79 48 79 53 83 54 C87 53 87 48 83 40 Z" fill="#7cc4ff" stroke="#3a8fd8" stroke-width="1"/>';
-    } else if (st === 'blood') {
-      const eye = function (x) {
-        return '<circle cx="' + x + '" cy="58" r="8" fill="#fff" stroke="' + ink + '" stroke-width="1.5"/>' +
-          '<path d="M' + (x - 7) + ' 56 l4 1 M' + (x + 7) + ' 55 l-4 2 M' + (x - 6) + ' 62 l4 -1.5 M' + (x + 6) + ' 62 l-3.5 -2 M' + x + ' 50.5 l0.5 3.5" stroke="#e0102e" stroke-width="1.2"/>' +
-          '<circle cx="' + x + '" cy="58" r="1.8" fill="' + ink + '"/>' +
-          '<path d="M' + (x - 7) + ' 68 Q' + x + ' 71 ' + (x + 7) + ' 68" stroke="#7a4a8a" stroke-width="2" fill="none" opacity=".7"/>';
-      };
-      eyes = eye(38) + eye(62);
-      mouth = '<rect x="40" y="73" width="20" height="8" rx="2" fill="#fff" stroke="' + ink + '" stroke-width="1.5"/><path d="M45 73 v8 M50 73 v8 M55 73 v8 M40 77 h20" stroke="' + ink + '" stroke-width="1"/>';
-      front = '<path d="M30 26 v14 M36 23 v18 M42 22 v15 M58 22 v15 M64 23 v18 M70 26 v14" stroke="#4a1f6a" stroke-width="2" opacity=".55"/>';
+      eyes = brow(2.5) + eye(38) + eye(62);
+      mouth = `<path d="M41 76q3-4 6 0t6 0t6 0" stroke="${lip}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+      front = '<path d="M66 34v8M71 36v8M76 40v7" stroke="#7a86c8" stroke-width="1.8" opacity=".6" stroke-linecap="round"/>';
+      extra = drop(87, 38, .95) + drop(14, 58, .6);
+    } else if (scare) {
+      const e = x => `<circle cx="${x}" cy="59" r="10" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M${x - 9} 56l5 1.500l2-2M${x + 9} 55l-5 2M${x - 8} 64l4-2M${x + 8} 64l-4-2.500l-1 3M${x} 49.500l.8 5M${x - 2} 68.500l1-4" stroke="#e0102e" stroke-width="1.3" fill="none"/><circle cx="${x}" cy="59" r="2" fill="#a00018"/><path d="M${x - 9} 71.500Q${x} 75 ${x + 9} 71.500" stroke="#7a4a8a" stroke-width="2.4" fill="none" opacity=".75"/>`;
+      eyes = e(37) + e(63);
+      mouth = `<path d="M36 77Q50 73 64 77L62 87Q50 84 38 87Z" fill="#fff" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/><path d="M42.500 76v10M47.500 75.300v9.700M52.500 75.300v9.700M57.500 76v10M37 81.500Q50 78.500 63 81.500" stroke="${ink}" stroke-width="1.2" fill="none"/>`;
+      front = '<path d="M27 40v16M31 37v14M35 36v12M65 36v12M69 37v14M73 40v16M23 46v14M77 46v14" stroke="#4a1f6a" stroke-width="1.800" opacity=".6" stroke-linecap="round"/>';
+      extra = drop(90, 50, .9) + drop(10, 62, .8);
     } else if (st === 'cry') {
-      eyes = '<path d="M32 54 L42 58 L32 62 M68 54 L58 58 L68 62" stroke="' + ink + '" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
-      mouth = '<ellipse cx="50" cy="77" rx="7.5" ry="6.5" fill="#7a2040"/><path d="M45 79 Q50 76 55 79" stroke="#ff8fa8" stroke-width="2" fill="none"/>';
-      extra = '<path d="M33 63 C31 72 30 80 31 92 L37 92 C37 80 37 72 36 63 Z M67 63 C69 72 70 80 69 92 L63 92 C63 80 63 72 64 63 Z" fill="#7cc4ff" opacity=".85"/>' +
-        '<circle cx="15" cy="33" r="10" fill="' + skin + '" stroke="#d9a890" stroke-width="1.5"/><circle cx="85" cy="33" r="10" fill="' + skin + '" stroke="#d9a890" stroke-width="1.5"/>';
+      eyes = brow(3) + line('M31 54.500L43 59.500L31 64M69 54.500L57 59.500L69 64', 3.2);
+      mouth = `<path d="M39 81Q38 70 50 70Q62 70 61 81Q56 78 50 80Q44 78 39 81Z" fill="#7a2040"/><path d="M44 78.500Q50 74.500 56 78.500Q50 80.500 44 78.500Z" fill="#ff8fa8"/>` + blush;
+      extra = '<path d="M32 65Q26 80 27 98L36 98Q35 80 38 65ZM68 65Q74 80 73 98L64 98Q65 80 62 65Z" fill="#8fd0ff" opacity=".9"/><path d="M31 74v18M69 74v18" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>';
     } else if (st === 'zen') {
-      eyes = '<path d="M33 57 Q38 62 43 57 M57 57 Q62 62 67 57" stroke="' + ink + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
-      mouth = '<path d="M45 73 Q50 76 55 73" stroke="' + lip + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
-      extra = '<text x="82" y="30" font-size="10" fill="#8e7685" font-weight="900">…</text>';
+      eyes = brow(0) + line('M31.500 58Q38 64 44.500 58M55.500 58Q62 64 68.500 58');
+      mouth = `<path d="M45 75Q50 77.500 55 75" stroke="${lip}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+      extra = '<g fill="#fff" stroke="#8e7685" stroke-width="1.500"><circle cx="91" cy="26" r="2"/><circle cx="95" cy="17" r="3.500"/></g>';
     } else {
-      eyes = dot(38) + dot(62);
-      mouth = '<path d="M44 73 Q50 78 56 73" stroke="' + lip + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>' + blush;
+      eyes = brow(0) + eye(38) + eye(62);
+      mouth = `<path d="M43 73.500Q50 80 57 73.500" stroke="${lip}" stroke-width="2.800" fill="none" stroke-linecap="round"/>` + blush;
     }
-    return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
-      '<path d="M14 60 C10 24 34 8 50 8 C68 8 90 22 86 60 L86 92 L72 84 L70 62 L30 62 L28 84 L14 92 Z" fill="' + hair + '"/>' +
-      '<ellipse cx="50" cy="57" rx="31" ry="30" fill="' + skin + '"/>' +
-      '<path d="M19 52 C18 27 34 16 50 16 C68 16 83 27 81 52 C74 41 66 35 58 33 C56 39 50 43 42 43 C46 39 47 36 46 33 C36 36 26 43 19 52 Z" fill="' + hair + '"/>' +
-      '<circle cx="74" cy="27" r="8" fill="#ffc83a" stroke="#d99000" stroke-width="2"/><text x="74" y="31" font-size="11" font-weight="900" text-anchor="middle" fill="#9a5b00">¥</text>' +
-      front + eyes + mouth + extra + '</svg>';
+    return '<svg viewBox="-6 0 112 112" xmlns="http://www.w3.org/2000/svg">' +
+      `<path d="M12 62C6 22 30 5 50 5S94 22 88 62C88 78 92 88 95 98Q86 101 78 96L22 96Q14 101 5 98C8 88 12 78 12 62Z" fill="${shade}"/>` +
+      `<path d="M8 112Q12 95 36 92H64Q88 95 92 112Z" fill="#fff"/><path d="M42 82H58V94Q50 101 42 94Z" fill="${neck}"/>` +
+      `<path d="M36 91L50 106L64 91L75 96L56 112H44L25 96Z" fill="#e0327a"/><path d="M31 95.500L48 110M69 95.500L52 110" stroke="#fff" stroke-width="1.300" fill="none"/><path d="M50 103L40 99V110ZM50 103L60 99V110Z" fill="#ffc83a" stroke="#d99000" stroke-width="1.200" stroke-linejoin="round"/>` +
+      `<path d="M19 55C19 34 32 27 50 27S81 34 81 55C81 76 64 89 50 89S19 76 19 55Z" fill="${skin}"/>` +
+      eyes + mouth + front +
+      `<path d="M17 66C10 32 28 10 50 10S90 32 83 66C82 58 79 50 75 44C75 50 74 53 72 56C71 46 66 38 60 33C58 41 50 47 39 47C44 43 46 39 46 34C38 38 31 45 28 56C26 53 26 50 26 46C21 51 18 58 17 66Z" fill="${hair}"/>` +
+      `<path d="M29 25Q38 16 50 16.500" stroke="${shine}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/><path d="M24 33l1.500-2.500" stroke="${shine}" stroke-width="4" stroke-linecap="round" opacity=".8"/>` +
+      '<circle cx="76" cy="26" r="9" fill="#ffc83a" stroke="#d99000" stroke-width="2"/><path d="M72 21L76 26.500L80 21M76 26.500V32M72.500 27.500H79.500M72.500 30H79.500" stroke="#8a4f00" stroke-width="1.800" fill="none" stroke-linecap="round"/>' +
+      extra + '</svg>';
   }
 
-
-/* ===== 音效（沿用原遊戲，全部即時合成） ===== */
+/* ===== 音效 ===== */
   let audioCtx = null, masterGain = null;
   let soundOn = true;
   const muteBtn = $('mute');
@@ -483,7 +505,7 @@ const VOL={click:.3,cash:.75,coins:.6,fanfare:.5,cut:.75,regret:.5,lose:.5,slam:
 const raw={},buf={};
 for(const n in VOL)raw[n]=fetch('audio/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
 function loadAudio(){for(const n in raw)raw[n].then(b=>b&&audioCtx.decodeAudioData(b)).then(b=>{if(b)buf[n]=b}).catch(()=>{});for(const n in raw)delete raw[n]}
-function play(n){if(!canPlay()||!buf[n])return;const s=audioCtx.createBufferSource(),g=audioCtx.createGain();s.buffer=buf[n];g.gain.value=VOL[n];s.connect(g).connect(masterGain);s.start()}
+function play(n,rate){if(!canPlay()||!buf[n])return;const s=audioCtx.createBufferSource(),g=audioCtx.createGain();s.playbackRate.value=rate||1;s.buffer=buf[n];g.gain.value=VOL[n];s.connect(g).connect(masterGain);s.start()}
 const playClick=()=>play('click'),playCoin=()=>play('cash'),playFanfare=()=>{play('coins');play('fanfare')},playSad=()=>play('lose'),playFlat=()=>play('regret'),playSlash=()=>play('cut'),playBoom=()=>play('slam');
 
 /* 配樂：平常輕快；快爆倉切緊張；爆倉瞬間全靜；破產放悲歌 */
@@ -596,7 +618,7 @@ function open(dir){
   if(phase!=='live'||pos||G.ground||hold_())return;
   const stake=allIn?G.m:G.m*SMALL,lev=G.buddy?10:LEVELS[level(G.m)][2];
   G.m-=stake;endGhost();pos={dir,stake,entry:price,lev,r:0,peak:0,best:0,peakT:0,t:0,red:0,nm:'短線',den:0,avg:0,at:0,bud:G.buddy};G.buddy=0;denial=false;lastSay=0;
-  if(allIn){G.allIns++;ach('allIn')} if(lev>=102){G.l102++;ach('kurumi')} ach('first');
+  if(allIn){G.allIns++;ach('allIn')} if(lev>=102){G.l102++;ach('kurumi')} ach('first');if(!G.n&&!G.hint){G.hint=1;tick('👇 覺得夠了，就按落袋')}
   playClick();coins(dir>0?$('long'):$('short'),$('stage'),allIn?12:5);ui();
 }
 function add(){
@@ -610,7 +632,7 @@ function close(){
   if(!pos||phase!=='live'||G.ground||hold_())return;
   const p=pos;let gain=p.stake*p.r,x2='';if(gain>0&&G.dbl){G.dbl=0;gain*=2;x2='✨ 獲利翻倍發動！'}
   G.m+=p.stake+gain;record(p,gain,gain>=0?'落袋':'停損');
-  ghost={p,gain,x:price,t:0,dead:0};pos=null;denial=false;
+  $('cut').hidden=true;ghost={p,gain,x:price,t:0,dead:0};pos=null;denial=false;
   if(gain>=0){G.wins++;G.streak++;if(G.streak>=3)ach('streak');coins($('cash'),$('money'),gain>=1e6?14:6);burst('#ffc83a',24);buzz(30);
     if(gain>=1e6)big(gain);else playCoin();
     say(pick(['我果然是天才！','落袋為安！','再一單就好～']),gain>=1e6?'rich':'happy');tick((G.streak>=2?'🔥 '+G.streak+' 連勝！':'💰 落袋 ')+sgn(gain)+x2);
@@ -647,7 +669,7 @@ function liq(){
   if(p.peak>.15)G.worst=Math.max(G.worst,had-G.m);
   liqWhy=[pin>0?'📌 被插針插到爆倉':denial?'🙈 嘴硬到最後一刻':'💀 第 '+G.liqs+' 次爆倉',p.peak>.15?sec+' 秒前你有 '+fmt(had):'早點砍，還能剩一半',p.stake];
   if(p.bud)tick('🤓 學霸：「我就知道。」');
-  phase='boom';boomAt=0;denial=false;burst('#ff5a1f',70);playBoom();buzz([90,60,240]);shake();say(p.peak>.15?'剛剛明明可以跑……':'沒賣就不算賠……對吧？','blood');ui();
+  $('cut').hidden=true;phase='boom';boomAt=0;denial=false;burst('#ff5a1f',70);playBoom();buzz([90,60,240]);shake();say(p.peak>.15?'剛剛明明可以跑……':'沒賣就不算賠……對吧？','blood');ui();
 }
 function liqShow(){
   $('lqFace').innerHTML=faceSvg('blood');$('lqKicker').textContent=liqWhy[0];$('lqAmt').textContent='-'+fmt(liqWhy[2]);$('lqSub').textContent=liqWhy[1];
@@ -664,7 +686,7 @@ function liqHide(){
 /* ===== 破產救援：每招一局一次 ===== */
 function saved(k,amt,t,s,f){G.used[k]=1;G.m+=amt;phase='live';tick(t);say(s,f);endGhost();ui()}
 $('bSteal').onclick=()=>{const a=Math.round(rnd(30,70))*1e4;G.steals++;G.dadAmt=a;G.dadT=rnd(9,18);ach('thief');playClick();saved('steal',a,'👛 偷到 '+fmt(a),pick(['只是先借一下，賺回來就放回去……','這不是偷，這是家庭內部融資！']),'sweat')};
-$('bBuddy').onclick=()=>{G.buddy=1;playCoin();saved('buddy',5e5,'🤓 學霸：「借你 50 萬，下一單只准 10 倍。」','學霸在看我……','calm')};
+$('bBuddy').onclick=()=>{G.buddy=1;playCoin();saved('buddy',5e5,'🤓 學霸：「50 萬，只准開 10 倍。」','學霸在看我……','calm')};
 $('bBorrow').onclick=()=>{G.debt+=3e5;ach('borrow');playClick();saved('borrow',3e5,'🙏 借到 30萬，賺了要先還','下一把一定翻本，一定……','sweat')};
 $('bHome').onclick=()=>end('home');
 const PZ=[['+100萬','#e0327a',1e6,1],['謝謝參與','#9a6f86',0,3],['免死金牌','#2b78cf','s',1.5],['+20萬','#a8620a',2e5,3],['獲利翻倍','#7a4fc4','d',1.5],['爸爸路過','#d11f3a',0,1],['+50萬','#2f8f4e',5e5,2],['再接再厲','#5c2f49',0,2]];
@@ -722,7 +744,7 @@ function end(k){
   $('endS').innerHTML=sermon().map(t=>`<li>${t}</li>`).join('');$('endL').innerHTML=stats();$('more').hidden=k!=='win';
   document.querySelectorAll('[data-v]').forEach(a=>a.href=threads(a.dataset.v));
   k==='win'||G.m>START?playFanfare():playSad();lbTry(true);ui();$('end').scrollTop=0;save();
-  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{$('shareImg').src=shareCard(k==='win').toDataURL('image/png')});
+  const im=new Image(),done=()=>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{$('shareImg').src=shareCard(k==='win',im).toDataURL('image/png')});im.onload=im.onerror=done;im.src='data:image/svg+xml,'+encodeURIComponent(faceSvg(k==='win'?'rich':G.m>START?'happy':G.m<5e4?'cry':'blood').replace('<svg ','<svg width="560" height="560" '));
 }
 const rate=()=>G.n?Math.round(G.wins/G.n*100)+'%':'--';
 const stats=()=>[['淨值',fmt(net())],['本局最高',fmt(G.top)],...(G.paid?[['還債',fmt(-G.paid)]]:debts()?[['欠債',fmt(debts())]]:[]),['看盤',days()+'（'+mmss(G.t)+'）'],['勝率',rate()+'（'+G.n+' 筆）'],['太早跑少賺',fmt(G.missed)],['最痛的一次',fmt(G.worst)],['爆倉',G.liqs+' 次']].map(l=>`<dt>${l[0]}</dt><dd><b>${l[1]}</b></dd>`).join('');
@@ -730,20 +752,30 @@ const GAME_URL='https://mario-0729.github.io/mama2000/';
 const threads=v=>'https://www.threads.net/intent/post?text='+encodeURIComponent(v==='up'?'今天我也是韭菜戰士！👍\n淨值 '+fmt(net())+'（'+LEVELS[level(net())][1]+'）\n你也來試試：'+GAME_URL+'\n#韭菜戰士好玩':'我沒這個命……👎\n淨值剩 '+fmt(net())+'\n不信你來：'+GAME_URL+'\n#韭菜戰士沒這個命');
 function curve(c,x,y,w,h,lw){const d=G.eq.length>1?G.eq:[START,G.m],hi=Math.max(...d,START)*1.02,lo=Math.min(...d,START)*.95,X=i=>x+i/(d.length-1)*w,Y=v=>y+(hi-v)/(hi-lo||1)*h;
   c.strokeStyle='#d9a8bf';c.lineWidth=lw/2;c.setLineDash([lw*2,lw*2]);c.beginPath();c.moveTo(x,Y(START));c.lineTo(x+w,Y(START));c.stroke();c.setLineDash([]);c.strokeStyle='#e0327a';c.lineWidth=lw;c.lineJoin='round';c.beginPath();d.forEach((v,i)=>i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v)));c.stroke()}
-function shareCard(win){
+function shareCard(win,im){
   const W=1080,H=1350,k=document.createElement('canvas');k.width=W;k.height=H;const c=k.getContext('2d'),F='"Baloo 2","Noto Sans TC",sans-serif',T=(t,x,y,s,col,al)=>{c.font='800 '+s+'px '+F;c.fillStyle=col;c.textAlign=al||'center';c.fillText(t,x,y)};
   c.fillStyle='#ffd6e8';c.fillRect(0,0,W,H);c.fillStyle='#fff7fb';c.beginPath();c.roundRect(50,50,W-100,H-100,48);c.fill();c.lineWidth=8;c.strokeStyle='#ff8fbb';c.stroke();
   T('韭菜戰士・媽媽的 2000 萬',W/2,150,50,'#e0327a');T(win?'2000 萬回來了':G.m<5e4?'回家吃自己':'今天先收手',W/2,250,74,'#4a2038');T('¥'+Math.round(net()).toLocaleString('en-US'),W/2,390,112,win?'#c98900':'#e0327a');
   T('起始 200 萬・看盤 '+days()+'・'+mmss(G.t),W/2,455,34,'#855069');
   [['交易',G.n+' 筆'],['勝率',rate()],['爆倉',G.liqs+' 次'],['太早跑少賺',fmt(G.missed)],['最痛的一次',fmt(G.worst)],['成就',Object.keys(G.ach).length+'／'+Object.keys(ACH).length]].forEach((t,i)=>{const x=90+(i%3)*310,y=510+(i>2?175:0);c.fillStyle='#4a2038';c.beginPath();c.roundRect(x,y,280,150,24);c.fill();T(t[0],x+24,y+52,30,'#ffd97a','left');T(t[1],x+24,y+115,44,'#fff','left')});
-  c.fillStyle='#fff';c.beginPath();c.roundRect(90,880,900,250,24);c.fill();curve(c,120,910,840,190,8);
+  c.fillStyle='#fff';c.beginPath();c.roundRect(360,880,630,250,24);c.fill();curve(c,390,910,570,190,8);if(im&&im.naturalWidth)c.drawImage(im,80,866,268,268);
   T(LEVELS[level(net())][1],W/2,1195,40,'#4a2038');T('K 線是模擬的，錢是假的，非投資建議',W/2,1240,26,'#855069');T('來玩 ▸ mario-0729.github.io/mama2000',W/2,1280,26,'#e0327a');return k;
 }
 
 /* ===== 畫面 ===== */
+let cutTm=0;
+function cut(f,t){const c=$('cut');c.className=f==='blood'?'scare':'';c.children[0].innerHTML=faceSvg(f);c.children[1].textContent=t;c.hidden=true;void c.offsetWidth;c.hidden=false;clearTimeout(cutTm);cutTm=setTimeout(()=>c.hidden=true,calm_?1100:1500)}
+/* 每多賺 50% 跳一下；第一次翻倍、第一次賠掉六成各給一張特寫 */
+function beats(p){
+  const m=Math.floor(p.r*2),E=$('pnl');
+  if(m>(p.ms||0)){p.ms=m;play('coins',Math.min(2,.9+m*.15));buzz(20);burst('#ffc83a',8+m*3);E.classList.remove('bump');void E.offsetWidth;p.bt=.45}
+  if(p.bt>0)p.bt-=1/60;
+  if(p.r>=1&&!p.c1){p.c1=1;cut('rich','翻倍了！')}
+  if(p.r<-.6&&!p.c2&&!denial){p.c2=1;cut('blood',pick(['不要……不要……','快回來啊！','騙人的吧……']));buzz([40,30,40]);shake()}
+}
 let curF='',lastSay=0,idleT=0;
 function say(t,f){$('say').textContent=t;face(f)}
-function face(f){if(f&&f!==curF){curF=f;$('face').innerHTML=faceSvg(f)}}
+function face(f){if(f&&f!==curF){curF=f;const e=$('face');e.innerHTML=faceSvg(f);e.className=f==='blood'?'scare':f==='happy'||f==='rich'?'up':''}}
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function shake(){const s=$('stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
 function head(){
@@ -758,15 +790,15 @@ function ui(){
   if(bm)$('ground').textContent='💀 強制平倉中……';else if(g)$('ground').textContent='📵 手機被沒收（'+Math.ceil(G.ground)+'）';
   $('sSmall').setAttribute('aria-pressed',!allIn);$('sAll').setAttribute('aria-pressed',allIn);$('sSmall').textContent='小玩 '+fmt(G.m*SMALL);$('sAll').textContent='梭哈 '+fmt(G.m);
   if(pos){const can=G.m>=1e4;$('add').disabled=!can;$('add').textContent=can?(pos.r<0?'攤平 ':'加碼 ')+fmt(G.m*SMALL):'沒錢加碼了'}
-  else if(phase==='live')$('info').textContent=call?'📣 發財姐：'+(call.d>0?'全力做多！':'快點放空！')+'（'+G.gr+' 對 '+G.gw+' 錯）':G.buddy?'🤓 下一單只准 10 倍':(G.shield?'🛡️ 免死金牌 ':'')+(G.dbl?'✨ 下次獲利翻倍 ':'')+(debts()?'🙏 欠債 '+fmt(debts())+'，賺了先扣':'');
+  else if(phase==='live')$('info').textContent=call?'📣 發財姐：'+(call.d>0?'全力做多！':'快點放空！')+'（'+G.gr+' 對 '+G.gw+' 錯）':G.buddy?'🤓 下一單只准 10 倍':(G.shield?'🛡️ 免死金牌 ':'')+(G.dbl?'✨ 下次獲利翻倍 ':'')+(debts()?'🙏 欠債 '+fmt(debts())+'，賺了先扣':!G.n?'做多＝賭漲　做空＝賭跌':'');
   $('pnl').hidden=!pos&&!ghost;
   if(phase==='broke'){[['bWheel','wheel'],['bSteal','steal'],['bBuddy','buddy'],['bBorrow','borrow']].forEach(([b,k])=>$(b).hidden=!!G.used[k]);$('brokeP').textContent='每招只能用一次。要怎麼翻身？'}
 }
 function holdUi(){
   const p=pos,g=p.stake*p.r,up=g>=0,E=$('pnl'),c=$('cash'),r=p.r;
   if(up&&denial){denial=false}
-  E.className=denial?'':up?'up':'dn';E.children[0].textContent='';E.children[1].textContent=denial?'沒賣不算賠':sgn(g);if(denial)$('money').textContent='？？？';else{$('money').textContent=fmt(net());$('fill').style.width=clamp(net()/GOAL*100,1,100)+'%'}
-  c.className='big'+(up?'':' loss');c.children[0].textContent=up?'落袋':'停損';c.children[1].textContent=denial?'':sgn(g);
+  beats(p);E.className=denial?'':(up?'up':'dn')+(p.bt>0?' bump':'')+(r<-.45?' shiver':'');E.children[0].textContent='';E.children[1].textContent=denial?'沒賣不算賠':sgn(g);if(denial)$('money').textContent='？？？';else{$('money').textContent=fmt(net());$('fill').style.width=clamp(net()/GOAL*100,1,100)+'%'}
+  c.className='big'+(up?r>.5?' hot':'':' loss');c.children[0].textContent=up?'落袋':'停損';c.children[1].textContent=denial?'':sgn(g);
   $('deny').disabled=up;$('deny').textContent=denial?'👀 偷看一下':'🙈 不看';
   if(G.m>=1e4)$('add').textContent=(up?'加碼 ':'攤平 ')+fmt(G.m*SMALL);
   $('info').textContent=(p.dir>0?'做多 ▲ ':'做空 ▼ ')+p.lev+'x・'+fmt(p.stake)+(p.nm!=='短線'?'・'+p.nm:'');
@@ -784,14 +816,17 @@ function hline(y,col,txt,w,dash){
   cx.strokeStyle=col;cx.lineWidth=w;cx.setLineDash(dash||[]);cx.beginPath();cx.moveTo(0,y);cx.lineTo(CW-50,y);cx.stroke();cx.setLineDash([]);
   cx.font='900 14px "Noto Sans TC",sans-serif';const tw=cx.measureText(txt).width+14;cx.fillStyle=col;cx.beginPath();cx.roundRect(6,y-11,tw,22,8);cx.fill();cx.fillStyle='#fff';cx.textAlign='left';cx.textBaseline='middle';cx.fillText(txt,13,y+1);
 }
-function leek(x,y,h,sway,sad){
+function leek(x,y,h,sway,sad,mood){
   cx.save();cx.translate(x,y);cx.lineCap='round';
   for(let i=0;i<7;i++){const k=i-3,l=h*(1-Math.abs(k)*.07),e=k*h*.15+sway*h*.18,yy=-l*(sad?.72:1);
     cx.strokeStyle=i%2?'#2f9e4f':'#46b964';cx.lineWidth=Math.max(5,h*.13);
     cx.beginPath();cx.moveTo(k*2.2,-h*.22);cx.quadraticCurveTo(k*3+e*.25,-l*.7,e*(sad?1.7:1),yy);cx.stroke()}
-  const w=h*.3+8;cx.fillStyle='#fff';cx.strokeStyle='#bfe3c4';cx.lineWidth=2;cx.beginPath();cx.roundRect(-w/2,-h*.34,w,h*.34,6);cx.fill();cx.stroke();
-  const fs=clamp(h*.2,11,18);cx.font='900 '+fs+'px "Noto Sans TC",sans-serif';cx.textAlign='center';cx.textBaseline='middle';
-  cx.fillStyle='#fff';cx.beginPath();cx.roundRect(-fs*1.25,-h*.17-fs*.7,fs*2.5,fs*1.4,5);cx.fill();cx.fillStyle='#1f7a3a';cx.fillText('韭菜',0,-h*.16);cx.restore();
+  const w=h*.42+8,H=h*.42,fy=-H*.55,e=w*.2,q=Math.max(1.6,h*.035);cx.fillStyle='#fff';cx.strokeStyle='#2f8f4e';cx.lineWidth=2;cx.beginPath();cx.roundRect(-w/2,-H,w,H,[w*.3,w*.3,w*.4,w*.4]);cx.fill();cx.stroke();
+  cx.strokeStyle='#cfe8d2';cx.lineWidth=1.5;for(const k of [-.28,0,.28]){cx.beginPath();cx.moveTo(w*k,-H+2);cx.lineTo(w*k,-H*.8);cx.stroke()}
+  cx.strokeStyle=cx.fillStyle='#3a1a2a';cx.lineWidth=q;
+  if(mood<0){for(const k of [-1,1]){cx.beginPath();cx.moveTo(k*e*1.6,fy-q*1.4);cx.lineTo(k*e*.6,fy);cx.lineTo(k*e*1.6,fy+q*1.4);cx.stroke()}cx.fillStyle='#8fd0ff';for(const k of [-1,1]){cx.beginPath();cx.ellipse(k*e*1.7,fy+H*.26,q*.8,q*1.5,0,0,7);cx.fill()}cx.beginPath();cx.arc(0,fy+H*.36,e*.55,Math.PI,0);cx.stroke()}
+  else{for(const k of [-1,1]){cx.beginPath();if(mood>0){cx.arc(k*e,fy+q*.6,q*1.4,Math.PI,0);cx.stroke()}else{cx.arc(k*e,fy,q,0,7);cx.fill()}}cx.beginPath();cx.arc(0,fy+H*.1,e*.6,.15,Math.PI-.15);mood>0?cx.fill():cx.stroke();cx.fillStyle='#ff9bb8';for(const k of [-1,1]){cx.beginPath();cx.ellipse(k*e*1.75,fy+H*.16,q*1.1,q*.7,0,0,7);cx.fill()}}
+  cx.restore();
 }
 function draw(dt,now){
   if(!CW)return; cx.clearRect(0,0,CW,CH);
@@ -817,7 +852,7 @@ function draw(dt,now){
   if(P){const ex=P.exit;hline(Y(ex||P.entry),ex?'#a8620a':'#4a2038',(ex?'出場 ':'進場 ')+(ex||P.entry).toFixed(2),2,[6,5]);if(pos&&!denial)hline(Y(lp),'#d11f3a','爆倉 '+lp.toFixed(2),3+near*4)}
   const ty=Y(price);tip.x=tipX;tip.y=ty;
   if(phase!=='boom'){
-    leek(tipX,ty+2,h,Math.sin(sway*3.8)*.6,r<-.4);
+    leek(tipX+(near>.3?rnd(-2,2):0),ty+2,h,Math.sin(sway*(r>.5?9:3.8))*.6,r<-.4,denial?0:r<-.25?-1:r>.1?1:0);
     if(slash>0){slash-=dt*2.5;cx.strokeStyle='#fff';cx.lineWidth=10*slash+1;cx.beginPath();cx.moveTo(tipX-60,ty-h*.75);cx.lineTo(tipX+60,ty-h*.45);cx.stroke()}}
   cx.fillStyle='#4a2038';cx.beginPath();cx.roundRect(AX-3,ty-11,50,22,6);cx.fill();cx.fillStyle='#fff';cx.font='800 13px "Baloo 2",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(price.toFixed(2),AX+22,ty+1);
   if(phase==='boom'&&boomAt<.5){cx.fillStyle='rgba(255,'+Math.round(220-boomAt*300)+',120,'+(1-boomAt*2)+')';cx.beginPath();cx.arc(tip.x,tip.y,30+boomAt*420,0,7);cx.fill()}
@@ -865,7 +900,7 @@ let askF=null;const ask=(t,p,f)=>{$('askT').textContent=t;$('askP').textContent=
 $('askN').onclick=()=>show('ask',false);$('askY').onclick=()=>{show('ask',false);show('log',false);askF()};
 $('quit').onclick=()=>ask('真的收手？','現在淨值 '+fmt(net())+'。下一波搞不好就噴了喔。',()=>end('quit'));
 $('reset').onclick=()=>ask('重新開始？','現在淨值 '+fmt(net())+'，全部作廢，回到 200 萬。',()=>{restart();ui()});
-function restart(){endGhost();G=fresh();pos=null;denial=false;call=null;queue=[];evT=9;guT=7;redT=0;$('red').hidden=true;phase='live';say('這次一定賺回來。','calm')}
+function restart(){endGhost();G=fresh();pos=null;denial=false;call=null;queue=[];evT=9;guT=7;redT=0;$('red').hidden=true;$('cut').hidden=true;phase='live';say('這次一定賺回來。','calm')}
 $('again').onclick=()=>{restart();ui()};$('more').onclick=()=>{phase='live';say('都到這裡了，再凹一下。','rich');ui()};
 addEventListener('keydown',e=>{if(e.repeat||/INPUT/.test(e.target.tagName))return;if(!$('liqScreen').hidden&&e.key==='Escape')return liqHide();if(stOpen&&e.key==='Escape')return stHide();if(phase!=='live'||hold_())return;if(e.key==='ArrowUp')open(1);else if(e.key==='ArrowDown')open(-1);else if(e.key===' '&&pos){e.preventDefault();close()}});
 document.querySelectorAll('[data-f]').forEach(e=>e.innerHTML=faceSvg(e.dataset.f));
