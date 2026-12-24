@@ -970,9 +970,10 @@ document.querySelectorAll('[data-f]').forEach(e=>e.innerHTML=faceSvg(e.dataset.f
 
 /* ===== 全網排行榜（Supabase，見 supabase.sql） ===== */
 const LB_URL='https://kjmgvykhndurutsqtgxk.supabase.co',LB_KEY='sb_publishable_d-BOCI0N9zPLIVSmeP56xw_Ewwccz_c',lbOn=!window.claude;
+const LB_S=2; /* 賽季：清空排行榜時加 1，玩家手機裡的舊最佳成績才會一起歸零 */
 let me=null,lbLast=-1e9;
 function lbMe(){if(me)return me;try{me=JSON.parse(localStorage.getItem('btc-warrior-lb')||'null')}catch(e){}
-  if(!me||!me.id)me={id:crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16)),name:'韭菜'+Math.floor(rnd(1000,9999)),best:0,sent:0,cleared:false};return me}
+  if(!me||!me.id)me={id:crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16)),name:'韭菜'+Math.floor(rnd(1000,9999)),best:0,sent:0,cleared:false};if(me.s!==LB_S){me.s=LB_S;me.best=me.sent=0;me.cleared=me.sentCleared=false}return me}
 const lbStore=()=>{try{localStorage.setItem('btc-warrior-lb',JSON.stringify(me))}catch(e){}},lbH={apikey:LB_KEY,'Content-Type':'application/json'};
 function lbSend(keep){const m=lbMe();if(!lbOn||m.best<=START||(m.best<=m.sent&&m.cleared===m.sentCleared&&m.name===m.sentName))return Promise.resolve();lbLast=performance.now();const b={p_player:m.id,p_name:m.name,p_peak:Math.round(m.best),p_cleared:!!m.cleared};
   return fetch(LB_URL+'/rest/v1/rpc/submit_score',{method:'POST',headers:lbH,body:JSON.stringify(b),keepalive:!!keep}).then(r=>{if(r.ok){m.sent=b.p_peak;m.sentCleared=b.p_cleared;m.sentName=b.p_name;lbStore()}}).catch(()=>{})}

@@ -1,0 +1,17 @@
+name: 每天讀一次排行榜
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 讀取排行榜（只讀，不寫入）
+        # 這是公開用的金鑰，和 index.html 裡的一樣
+        run: |
+          curl -fsS --retry 3 --retry-delay 20 --retry-all-errors --max-time 30 -o /dev/null \
+            -H 'apikey: sb_publishable_d-BOCI0N9zPLIVSmeP56xw_Ewwccz_c' \
+            'https://kjmgvykhndurutsqtgxk.supabase.co/rest/v1/scores?select=name&limit=1'
