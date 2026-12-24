@@ -66,7 +66,7 @@ canvas{display:block}
 #cut.scare{background:#2a0a1c;border-color:var(--liq)}
 #cut .f{position:absolute;left:4%;top:-8%;height:128%;aspect-ratio:1;transform:rotate(5deg)}
 #cut.scare .f{animation:tr .08s infinite}
-#cut b{position:absolute;left:46%;right:18px;top:0;bottom:0;display:grid;place-items:center;text-align:center;color:#fff;font:900 clamp(24px,7.4vw,40px)/1.15 var(--body)}
+#cut b{position:absolute;left:55%;right:20px;top:0;bottom:0;display:grid;place-items:center;text-align:center;color:#fff;font:900 clamp(22px,6.6vw,40px)/1.2 var(--body)}
 @keyframes cutin{0%{translate:-110% 0}14%,82%{translate:0 0}100%{translate:110% 0}}
 @keyframes tr{50%{translate:3px -2px}}
 #face{animation:br 2.6s ease-in-out infinite;transform-origin:50% 100%}
@@ -543,19 +543,22 @@ const CANDLE=.55;
 
 const fmt=n=>{const a=Math.abs(n);return (n<0&&a>=500?'-':'')+(a>=1e8?(a/1e8).toFixed(2)+'億':(a<1e5?String(+(a/1e4).toFixed(1)):Math.round(a/1e4).toLocaleString('en-US'))+'萬')},sgn=n=>(n>=500?'+':'')+fmt(n);
 const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
-const NEWS=['日銀總裁突然發言', '美國非農就業數據公布', '財務省疑似進場干預匯市', '聯準會主席「一切看數據」', '某央行意外升息', '深夜流動性突然消失', '日本 CPI 遠超預期', '美債殖利率暴衝', '大型避險基金傳出爆倉', '首相暗示提前大選'];
+/* 時事梗（2026/12 更新）。過時就換這裡；每句 20 字內，手機才不會被切掉。不寫真人姓名 */
+const HOME=162; // 匯率中心，跟著真實行情
+const NEWS=['日銀升到 31 年新高，日圓：「喔」','日銀一年升三次，日圓繼續躺平','財務省：「會果斷行動」（再次）','聯準會又升一碼，明年還想升','央行升息半碼，網友：斑馬？','離五萬點只差 31 點，然後就沒了','名師：「沒五萬點就發雞排」','台股單日兩千點，人稱大怒神','股民平均縮水 334 萬，你呢？','國安基金想加到一兆，韭菜也想要','疑似干預匯市，三分鐘後白工','美國非農公布，沒人看得懂','深夜流動性突然消失','大型避險基金傳出爆倉'];
+const AFTER=[['專家：「跌是因為利多出盡」','專家：「我早就說會跌」','專家：「帳面回吐不等於虧損」'],['專家：「漲是因為利空出盡」','專家：「我早就說會漲」','專家：「現在上車還來得及」']];
 const STORY={start:'媽媽在匯市賠掉的 2000 萬，我要親手賺回來。',s400:'翻倍了！媽媽，你看到了嗎？我果然是天才！',s800:'手停不下來……媽媽當年，也是這種感覺嗎？',s1200:'再一點點就好。這次一定不會跟媽媽一樣。',broke:'……結果，跟媽媽一模一樣。'};
-const ACH={first:['歡迎來到戰場','第一筆單送出去，回不去了'],allIn:['梭哈','膽子比本金還大'],kurumi:['久留美模式','開了 102 倍槓桿'],avg:['價值投資','越跌越買，你說這叫價值投資'],red:['手比腦快','搶到紅包'],wheel:['轉盤初體驗','小心，會上癮'],saved:['免死金牌','爆倉瞬間救回一半'],streak:['過度自信','連賺三次，開始覺得自己是天才'],liq:['人生第一次爆倉','市場沒有在等你'],borrow:['心理帳戶','借來的錢不是額外的錢'],dbl:['翻倍了！','該收手了吧？（不會）'],heir:['傳家寶','這單可以傳給下一代了'],thief:['家賊難防','爸爸應該不會發現吧'],lucky:['僥倖','爸爸沒發現，這次'],caught:['家庭革命','手機也被沒收了'],swing:['小賺大賠','明明賺過，最後賠著出場'],aq:['阿 Q','沒賣就不算賠'],aqDie:['嘴硬到最後一刻','不看的時候被強制平倉'],follow:['韭菜','跟著發財姐，結果她刪文了'],fade:['反指標大師','反著發財姐做，賺到了'],first1:['班上第一','超越所有同學'],early:['賣飛','少賺超過 200 萬'],escape:['逃頂','跑掉之後，本來會爆倉']};
+const ACH={first:['歡迎來到戰場','第一筆單送出去，回不去了'],allIn:['梭哈','膽子比本金還大'],kurumi:['久留美模式','開了 102 倍槓桿'],avg:['價值投資','越跌越買，你說這叫價值投資'],red:['手比腦快','搶到紅包'],wheel:['轉盤初體驗','小心，會上癮'],saved:['免死金牌','爆倉瞬間救回一半'],streak:['過度自信','連賺三次，開始覺得自己是天才'],liq:['人生第一次爆倉','市場沒有在等你'],borrow:['心理帳戶','借來的錢不是額外的錢'],dbl:['翻倍了！','該收手了吧？（不會）'],heir:['傳家寶','這單可以傳給下一代了'],thief:['家賊難防','爸爸應該不會發現吧'],lucky:['僥倖','爸爸沒發現，這次'],caught:['家庭革命','手機也被沒收了'],swing:['小賺大賠','明明賺過，最後賠著出場'],aq:['阿 Q','沒賣就不算賠'],aqDie:['嘴硬到最後一刻','不看的時候被強制平倉'],follow:['韭菜','跟著發財姐，結果她刪文了'],fade:['反指標大師','反著發財姐做，賺到了'],first1:['班上第一','超越所有同學'],near:['差 31 點','最高摸到 1900 萬，然後就沒有然後了'],early:['賣飛','少賺超過 200 萬'],escape:['逃頂','跑掉之後，本來會爆倉']};
 const RIV=[['nerd','🤓 學霸'],['lazy','😴 懶人'],['guru','💅 發財姐']];
 
-let G,pos=null,ghost=null,phase='intro',allIn=false,price=150,cs=[],cT=0,parts=[],beatT=0,view=null,slash=0,boomAt=0,denial=false,call=null,sway=0;
+let G,pos=null,ghost=null,phase='intro',allIn=false,price=HOME,cs=[],cT=0,parts=[],beatT=0,view=null,slash=0,boomAt=0,denial=false,call=null,sway=0;
 const fresh=()=>({v:2,m:START,t:0,top:START,missed:0,worst:0,liqs:0,cuts:0,wins:0,streak:0,n:0,allIns:0,l102:0,avgs:0,steals:0,follow:0,maxRed:0,gr:0,gw:0,shield:0,dbl:0,debt:0,owe:0,hr:9,buddy:0,dadT:0,dadAmt:0,ground:0,used:{},done:{},ach:{},tr:[],ev:[],eq:[START],riv:{nerd:START,lazy:START,guru:START},rk:0,rk0:0,rd:{},lv:1,cleared:false});
 const debts=()=>G.debt+G.owe,clock=h=>({d:Math.floor(h/24)+1,h:((h%24)+24)%24}),days=()=>clock(G.hr).d+' 天',sess=h=>h>=8&&h<15?'東京盤':h>=15&&h<21?'倫敦盤':h>=21||h<5?'紐約盤':'清晨';
 const net=()=>G.m+(pos?pos.stake*(1+Math.max(-1,pos.r)):0), level=v=>{let i=0;LEVELS.forEach((l,k)=>{if(v>=l[0])i=k});return i};
 
 /* ===== 24 小時行情：一段接一段，永遠不收盤。段落先決定好才開始走，不看玩家方向 ===== */
 let reg=null,queue=[],evT=9,guT=7,moved=0,lazyD=1;
-const bias=()=>Math.random()<.5-clamp((price-150)/30,-.35,.35)?1:-1;
+const bias=()=>Math.random()<.5-clamp((price-HOME)/30,-.35,.35)?1:-1;
 const trend=(d,T,v)=>({k:'trend',d,T:T||rnd(...TREND_SEC),v:v||rnd(...TREND),t:0,pull:rnd(1.6,3.4),pt:0,mv:0});
 const snap=(tot,T)=>({k:'snap',tot,T,t:0,p:0});
 function nextReg(){
@@ -578,21 +581,22 @@ function stepMarket(dt){
 function events(dt){
   if((evT-=dt)<=0){
     evT=rnd(...EVENT_SEC);const k=Math.random();
-    if(k<.42){tick('📰 '+pick(NEWS));const d=Math.random()<.5?1:-1;if(Math.random()<.35){tick('🕳️ 跳空'+(d>0?'開高':'開低')+'！');price*=1+d*rnd(.003,.006)*SPEED;newCandle()}queue=[trend(d,rnd(2.5,5),rnd(.006,.01))];if(reg)reg.t=reg.T}
+    if(k<.42){if(!bag.length)bag=[...NEWS].sort(()=>Math.random()-.5);tick('📰 '+bag.pop());const d=Math.random()<.5?1:-1;aft=[5.6,price];if(Math.random()<.35){tick('🕳️ 跳空'+(d>0?'開高':'開低')+'！');price*=1+d*rnd(.003,.006)*SPEED;newCandle()}queue=[trend(d,rnd(2.5,5),rnd(.006,.01))];if(reg)reg.t=reg.T}
     else if(k<.68&&reg&&reg.k!=='pin'){tick('📌 插針！');const back=reg;reg={k:'pin',a:(pos?-pos.dir:Math.random()<.5?1:-1)*rnd(.004,.009),T:.55,t:0,p:0};pin=1;if(back.k==='trend')queue.unshift(back)}
     else redShow();
   }
+  if(aft&&(aft[0]-=dt)<=0){tick('🎓 '+pick(AFTER[price>aft[1]?1:0]));aft=null}
   if((guT-=dt)<=0){
     if(call)endCall();
-    else{const d=Math.random()<.5?1:-1,right=Math.random()<GURU_RIGHT;call={d,right,from:price,foll:0};guT=rnd(6,8);queue=[trend(right?d:-d,guT-1.5)];if(reg)reg.t=reg.T;tick('📣 發財姐：「'+(d>0?'要噴了！全力做多':'要崩了！快點放空')+'」')}
+    else{const d=Math.random()<.5?1:-1,right=Math.random()<GURU_RIGHT;call={d,right,from:price,foll:0};guT=rnd(6,8);queue=[trend(right?d:-d,guT-1.5)];if(reg)reg.t=reg.T;tick('📣 發財姐：「'+(d>0?pick(['要噴了！全力做多','空蛙壽司！全力做多','沒漲我發雞排！做多']):pick(['要崩了！快點放空','血腥聖誕節！快放空','逃命波！快點放空']))+'」')}
   }
   if(G.dadT>0&&(G.dadT-=dt)<=0)dadCheck();
   if(G.ground>0){G.ground-=dt;if(G.ground<=0){G.ground=0;tick('📱 手機拿回來了')}ui()}
 }
-let pin=0;
+let pin=0,bag=[],aft=null;
 function endCall(){
   const ok=(price-call.from)*call.d>0;ok?G.gr++:G.gw++;
-  tick('📣 發財姐：「'+(ok?'跟上的都賺翻了吧？課程連結在留言':'這是洗盤，懂的自懂')+'」'+(ok?'':'（已刪文）'));
+  tick('📣 發財姐：「'+(ok?'跟上的都賺翻了吧？課程連結在留言':pick(['這是洗盤，懂的自懂','雞排……改天再發','我是說長線']))+'」'+(ok?'':'（已刪文）'));
   if(!ok&&call.foll>0){G.follow++;ach('follow')} if(!ok&&call.foll<0)ach('fade');
   call=null;guT=rnd(...GURU_SEC);ui();
 }
@@ -735,9 +739,9 @@ function coins(a,b,n){if(calm_||!a.animate)return;const p=a.getBoundingClientRec
     c.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${(x+X)/2+rnd(-60,60)}px,${Math.min(y,Y)-rnd(0,60)}px)`,offset:.5},{transform:`translate(${X}px,${Y}px) scale(.5)`}],{duration:rnd(450,700),delay:i*35,easing:'ease-in',fill:'both'}).onfinish=()=>c.remove()}}
 
 /* ===== 結局 ===== */
-function sermon(){const g=G,L=[[g.maxRed,17,'🪤 凹單：最久套牢 '+g.maxRed+' 根才放手。市場謝謝你的耐心。'],[g.avgs,1,'🪤 攤平 '+g.avgs+' 次：你是在接飛刀。'],[g.allIns,2,'🎰 梭哈 '+g.allIns+' 次：膽子很大，本金很小。'],[g.l102,1,'🏎️ 102 倍開了 '+g.l102+' 次：動 1 円多就歸零。'],[g.liqs,1,'💥 爆倉 '+g.liqs+' 次：學費的另一種說法。'],[g.follow,1,'📣 跟發財姐的單賠 '+g.follow+' 次：她賺的是課程費。'],[g.steals,1,'👛 偷爸爸錢包：最可憐的永遠是爸爸。'],[g.missed,2e6,'🏃 太早跑少賺 '+fmt(g.missed)+'：你不是賠掉的，是嚇跑的。']].filter(x=>x[0]>=x[1]).sort((a,b)=>b[0]/b[1]-a[0]/a[1]).slice(0,3).map(x=>x[2]);return L.length?L:['😇 這局居然沒踩什麼雷……一定是運氣。']}
+function sermon(){const g=G,L=[[g.maxRed,17,'🪤 凹單：最久套牢 '+g.maxRed+' 根才放手。市場謝謝你的耐心。'],[g.avgs,1,'🪤 攤平 '+g.avgs+' 次：你是在接飛刀。'],[g.allIns,2,'🎰 梭哈 '+g.allIns+' 次：膽子很大，本金很小。'],[g.l102,1,'🏎️ 102 倍開了 '+g.l102+' 次：動 1 円多就歸零。'],[g.liqs,1,'💥 爆倉 '+g.liqs+' 次：學費的另一種說法。'],[g.follow,1,'📣 跟發財姐的單賠 '+g.follow+' 次：她賺的是課程費。'],[g.worst,3.34e6,'📉 新聞說股民平均縮水 334 萬，你一次就 '+fmt(g.worst)+'。青出於藍。'],[g.steals,1,'👛 偷爸爸錢包：最可憐的永遠是爸爸。'],[g.missed,2e6,'🏃 太早跑少賺 '+fmt(g.missed)+'：你不是賠掉的，是嚇跑的。']].filter(x=>x[0]>=x[1]).sort((a,b)=>b[0]/b[1]-a[0]/a[1]).slice(0,3).map(x=>x[2]);return L.length?L:['😇 這局居然沒踩什麼雷……一定是運氣。']}
 function end(k){
-  if(pos){G.m+=pos.stake*(1+pos.r);record(pos,pos.stake*pos.r,'結算');if(pos.r>0)G.wins++;pos=null}endGhost();if(G.m>=GOAL&&!G.cleared){G.cleared=true;k='win'}if(k!=='win'){const d=Math.min(G.m,debts());G.m-=d;G.paid=d}phase='end';stHide();G.over=k!=='win';
+  if(pos){G.m+=pos.stake*(1+pos.r);record(pos,pos.stake*pos.r,'結算');if(pos.r>0)G.wins++;pos=null}endGhost();if(G.m>=GOAL&&!G.cleared){G.cleared=true;k='win'}if(k!=='win'){const d=Math.min(G.m,debts());G.m-=d;G.paid=d}phase='end';stHide();G.over=k!=='win';if(k!=='win'&&!G.cleared&&G.top>=1.9e7)ach('near');
   $('endF').innerHTML=faceSvg(k==='win'?'rich':G.m>START?'zen':'cry');
   $('endT').textContent=k==='win'?'2000 萬回來了':G.m<5e4?'回家吃自己':'帶 '+fmt(G.m)+' 收手';
   $('endP').textContent=k==='win'?(Object.keys(G.rd).length?'':'全班第一個到！')+'「……可是媽媽當年，也是在這裡停不下來的。」':G.m<5e4?'「……明天再來一次就好。」':G.m>START?'能收手的，都不是韭菜。你確定是你嗎？':'「還有剩，不算輸。」';
@@ -771,7 +775,7 @@ function beats(p){
   if(m>(p.ms||0)){p.ms=m;play('coins',Math.min(2,.9+m*.15));buzz(20);burst('#ffc83a',8+m*3);E.classList.remove('bump');void E.offsetWidth;p.bt=.45}
   if(p.bt>0)p.bt-=1/60;
   if(p.r>=1&&!p.c1){p.c1=1;cut('rich','翻倍了！')}
-  if(p.r<-.6&&!p.c2&&!denial){p.c2=1;cut('blood',pick(['不要……不要……','快回來啊！','騙人的吧……']));buzz([40,30,40]);shake()}
+  if(p.r<-.6&&!p.c2&&!denial){p.c2=1;cut('blood',p.dir<0?pick(['空蛙壽司……','被軋爆了啊！']):pick(['大怒神啊啊！','媽媽我錯了！','騙人的吧……']));buzz([40,30,40]);shake()}
 }
 let curF='',lastSay=0,idleT=0;
 function say(t,f){$('say').textContent=t;face(f)}
@@ -806,7 +810,7 @@ function holdUi(){
   if(!G.cleared&&net()>=GOAL&&!p.gl){p.gl=1;tick('🏁 現在落袋，就是 2000 萬！')}
   face(denial?'zen':r>.9?'rich':r>=0?'happy':r>-.5?'sweat':'blood');
   if(p.up!==up){p.up=up;lastSay=-9}
-  if(p.t-lastSay>2.4){lastSay=p.t;$('say').textContent=denial?pick(['我沒在看。','沒看到就沒發生。']):pick(r>1.2?['再凹一下就好……','現在賣是笨蛋吧？','還會漲，我感覺得到。'].map(t=>p.dir<0?t.replace('漲','跌'):t):r>.3?['看吧！我就說！','再等一下～','才賺這樣？']:r>=0?['要來了要來了！','這次絕對會中！']:r>-.5?['只是回檔而已……','等等就回來了。','沒賣就不算賠……']:['拜託反彈一下……','不要看……不要看……','心跳好快……手一直在抖……'])}
+  if(p.t-lastSay>2.4){lastSay=p.t;$('say').textContent=denial?pick(['我沒在看。','沒看到就沒發生。']):pick(r>1.2?['再凹一下就好……','現在賣是笨蛋吧？','還會漲，我感覺得到。'].map(t=>p.dir<0?t.replace('漲','跌'):t):r>.3?['看吧！我就說！','早知道就六貸歐印！','再等一下～','才賺這樣？']:r>=0?['要來了要來了！','這次絕對會中！']:r>-.5?['只是回檔而已……','等等就回來了。','帳面回吐不等於虧損！','沒賣就不算賠……']:['拜託反彈一下……','媽媽我錯了……','不要看……不要看……','心跳好快……手一直在抖……'])}
 }
 function burst(col,n){for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(60,420);parts.push({x:tip.x,y:tip.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,t:0,l:rnd(.5,1.1),s:rnd(3,9),c:Math.random()<.4?'#ffd97a':col})}}
 let topY=0;
@@ -871,7 +875,7 @@ function frame(now){
     if(pos&&phase==='live'){const p=pos;p.t+=dt;p.r=p.dir*(price/p.entry-1)*p.lev;p.peak=Math.max(p.peak,p.r);if(net()>=p.best||!p.best){p.best=net();p.peakT=p.t}if(hold_());else if(p.r<=-1)liq();else{holdUi();heart(dt,danger())}}
     else if(ghost)ghostUi(dt);
     if(phase==='live'&&!pos&&!hold_()&&(G.m<5e4||(G.m>=GOAL&&!G.cleared)))afterTrade();
-    if(!pos&&(idleT+=dt)>7){idleT=0;if(!ghost)say(pick(['又動了！剛剛要是有上車……','還在等什麼？','這根不追，會後悔。','大家都在賺，只有我在看。',...(clock(G.hr).h<5?['凌晨了……再看一根就睡。']:[])]),'sweat')}else if(pos)idleT=0;
+    if(!pos&&(idleT+=dt)>7){idleT=0;if(!ghost)say(pick(['又動了！剛剛要是有上車……','還在等什麼？','這根不追，會後悔。','大家都在賺，只有我在看。','隔壁都六貸歐印了……','日圓這麼便宜，先換再說？',...(clock(G.hr).h<5?['凌晨了……再看一根就睡。']:[])]),'sweat')}else if(pos)idleT=0;
   } else if(phase==='boom'&&boomAt<1.3&&(boomAt+=dt)>=1.3)liqShow();
   sway+=dt;draw(dt,now);requestAnimationFrame(frame);
 }
@@ -900,7 +904,7 @@ let askF=null;const ask=(t,p,f)=>{$('askT').textContent=t;$('askP').textContent=
 $('askN').onclick=()=>show('ask',false);$('askY').onclick=()=>{show('ask',false);show('log',false);askF()};
 $('quit').onclick=()=>ask('真的收手？','現在淨值 '+fmt(net())+'。下一波搞不好就噴了喔。',()=>end('quit'));
 $('reset').onclick=()=>ask('重新開始？','現在淨值 '+fmt(net())+'，全部作廢，回到 200 萬。',()=>{restart();ui()});
-function restart(){endGhost();G=fresh();pos=null;denial=false;call=null;queue=[];evT=9;guT=7;redT=0;$('red').hidden=true;$('cut').hidden=true;phase='live';say('這次一定賺回來。','calm')}
+function restart(){endGhost();G=fresh();pos=null;denial=false;call=null;queue=[];evT=9;guT=7;redT=0;aft=null;$('red').hidden=true;$('cut').hidden=true;phase='live';say('這次一定賺回來。','calm')}
 $('again').onclick=()=>{restart();ui()};$('more').onclick=()=>{phase='live';say('都到這裡了，再凹一下。','rich');ui()};
 addEventListener('keydown',e=>{if(e.repeat||/INPUT/.test(e.target.tagName))return;if(!$('liqScreen').hidden&&e.key==='Escape')return liqHide();if(stOpen&&e.key==='Escape')return stHide();if(phase!=='live'||hold_())return;if(e.key==='ArrowUp')open(1);else if(e.key==='ArrowDown')open(-1);else if(e.key===' '&&pos){e.preventDefault();close()}});
 document.querySelectorAll('[data-f]').forEach(e=>e.innerHTML=faceSvg(e.dataset.f));
